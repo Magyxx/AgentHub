@@ -1,0 +1,23 @@
+{
+  "skill_id": "task_plan_draft_reviewer",
+  "name": "Task Plan Draft Reviewer",
+  "purpose": "Review draft task plans for allowed_files, approval, and scope risks.",
+  "source_path": "runs/jiyuju-skill-governance-001/task_plan.revised.draft.json",
+  "status": "draft",
+  "scope": "control_layer",
+  "risk_level": "medium",
+  "load_policy": "manual",
+  "allowed_projects": ["control_layer", "jiyuju", "bytedance_comp"],
+  "tags": ["task-plan", "draft", "review"],
+  "permissions": {
+    "can_read_context": true,
+    "can_generate_artifact": true,
+    "can_generate_proposal": true,
+    "can_generate_executable_task_plan": false,
+    "can_modify_code": false,
+    "can_call_executor": false,
+    "can_approve": false,
+    "can_auto_enable": false
+  },
+  "requires_approval_for_enable": true
+}

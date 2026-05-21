@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "eval-fdcf134b-0f9f-4f57-9fd6-9c65f770ff53",
+  "artifact_id": "ai_breakthrough_scout-2026-05-20-dry_run",
+  "source_artifact_id": "ai_breakthrough_scout-2026-05-20-dry_run",
+  "decision": "learning_only",
+  "risk_level": "low",
+  "fits_control_layer": true,
+  "requires_user_approval": false,
+  "evidence_gaps": [
+    "dry_run mode; real source retrieval is still required"
+  ],
+  "recommended_next_action": "learning_archive",
+  "rationale": "AI breakthrough daily is learning material by default and should not enter implementation.",
+  "risks": [],
+  "next_actions": [],
+  "created_at": "2026-05-20T12:09:33.542614+00:00"
+}

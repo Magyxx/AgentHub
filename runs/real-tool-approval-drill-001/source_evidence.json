@@ -1,0 +1,20 @@
+[
+  {
+    "source_ref": "github_search://real-tool-request-001",
+    "source_type": "unknown",
+    "freshness": "unknown",
+    "evidence_level": "low",
+    "confidence": 0.1,
+    "dedup_group_id": "dedup-real-tool-request-001-failed",
+    "supports_claims": [
+      "A real GitHub search attempt was approved once and attempted by the host control layer."
+    ],
+    "unsupported_claims": [
+      "There are matching public projects for the query.",
+      "Any candidate project is suitable for adoption.",
+      "Any feature should enter backlog proposal or task_plan."
+    ],
+    "requires_human_review": true,
+    "failure_reason": "GitHub connector authentication token expired: 401 token_expired"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Connector Auth Health",
+  "type": "object",
+  "required": [
+    "tool_name",
+    "source_id",
+    "connector_id",
+    "mode",
+    "status",
+    "auth_status",
+    "decision",
+    "can_generate_real_tool_request",
+    "can_execute_real_tool",
+    "requires_user_action",
+    "user_action",
+    "checked_at"
+  ],
+  "properties": {
+    "tool_name": { "type": "string" },
+    "source_id": { "type": "string" },
+    "connector_id": { "type": "string" },
+    "auth_source": { "type": "string" },
+    "mode": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["healthy", "unhealthy", "unknown", "disabled", "not_required"]
+    },
+    "auth_status": {
+      "type": "string",
+      "enum": ["healthy", "unhealthy", "unknown", "expired", "missing", "disabled", "not_configured", "not_required"]
+    },
+    "decision": { "type": "string", "enum": ["allow", "ask", "deny"] },
+    "reason": { "type": "string" },
+    "can_generate_real_tool_request": { "type": "boolean" },
+    "can_execute_real_tool": { "type": "boolean" },
+    "requires_user_action": { "type": "boolean" },
+    "user_action": { "type": "string" },
+    "recommended_user_action": { "type": "string" },
+    "supports_repo_read": { "type": "boolean" },
+    "supports_public_search": { "type": "boolean" },
+    "staleness": { "type": "string", "enum": ["fresh", "stale", "unknown"] },
+    "health_status_source": { "type": "string" },
+    "last_failure_code": { "type": ["string", "null"] },
+    "last_failure_status": { "type": ["integer", "string", "null"] },
+    "evidence_path": { "type": "string" },
+    "checked_at": { "type": "string" }
+  },
+  "additionalProperties": true
+}

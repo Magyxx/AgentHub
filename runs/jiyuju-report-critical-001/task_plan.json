@@ -1,0 +1,46 @@
+{
+  "request_id": "jiyuju-report-critical-001",
+  "user_requirement": "关键节点审批",
+  "repo_path": "D:\\code\\Muti-agent-Architecture",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "task_id": "critical-report-codex-review-001",
+      "title": "Codex 关键节点审查：举报商品",
+      "role": "principal-reviewer",
+      "executor": "codex_exec",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-report-critical-001/codex_critical_review.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "关键节点审批",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "user_requirement": "关键节点审批",
+          "request_id": "jiyuju-report-critical-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        },
+        "output_path": "runs/jiyuju-report-critical-001/codex_critical_review.md",
+        "task_kind": "critical_codex_review"
+      },
+      "success_criteria": [
+        "审查 举报商品 是否触碰支付、生产环境、删除数据、merge 或数据库迁移",
+        "明确给出是否可以进入人工审批",
+        "不能自动批准 merge 或生产写入"
+      ],
+      "needs_approval": true
+    }
+  ]
+}

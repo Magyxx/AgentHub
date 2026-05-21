@@ -1,0 +1,26 @@
+{
+  "task_id": "mock-retry-failed-task-001",
+  "title": "Dry-run task from retry",
+  "role": "mock_worker",
+  "executor": "script",
+  "worktree": ".",
+  "allowed_files": [
+    "runs/task-acquisition-hardening-001/mock_output.md"
+  ],
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "*secret*",
+    "*token*",
+    "*credential*",
+    "*private*"
+  ],
+  "inputs": {
+    "task_envelope_id": "env-69fd6f56-2a0d-4829-942a-8830fd05d354",
+    "mode": "dry_run"
+  },
+  "success_criteria": [
+    "dry-run checkpoint and audit are written"
+  ],
+  "max_retries": 2
+}

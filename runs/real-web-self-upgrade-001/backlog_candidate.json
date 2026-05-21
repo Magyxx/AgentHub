@@ -1,0 +1,95 @@
+{
+  "source_artifact_id": "real-web-self-upgrade-001",
+  "status": "candidate_only",
+  "blocked_from_proposal": true,
+  "blocked_from_task_plan": true,
+  "reason_blocked": "must go through backlog_proposal and user approval",
+  "candidates": [
+    {
+      "candidate_id": "real-web-self-upgrade-001-candidate-001",
+      "title": "Agent session audit 标准化",
+      "summary": "统一 agent session、tool request、approval、artifact、evaluation、task envelope 的 audit 字段，便于回放和工作台展示。",
+      "source_refs": [
+        "https://www.autodevops.ai/",
+        "https://xians.ai/",
+        "https://www.firstops.dev/"
+      ],
+      "risk_level": "medium",
+      "expected_benefit": "提升审计回放、故障定位和用户审核体验。",
+      "implementation_scope": "control_layer",
+      "requires_user_approval": true,
+      "recommended_next_action": "create_backlog",
+      "blocked_from_execution": true,
+      "reason_blocked_from_execution": "must go through backlog_proposal and user approval"
+    },
+    {
+      "candidate_id": "real-web-self-upgrade-001-candidate-002",
+      "title": "Project-level tool / MCP allowlist registry",
+      "summary": "为每个项目建立 tool/MCP allowlist 和 deny/ask 策略视图，减少跨项目工具误用。",
+      "source_refs": [
+        "https://www.governsai.com/",
+        "https://aberon.ai/",
+        "https://operatorboard.dev/"
+      ],
+      "risk_level": "high",
+      "expected_benefit": "强化项目级工具权限边界，减少真实工具、DB、外部提交误触发。",
+      "implementation_scope": "permission",
+      "requires_user_approval": true,
+      "recommended_next_action": "create_backlog",
+      "blocked_from_execution": true,
+      "reason_blocked_from_execution": "must go through backlog_proposal and user approval"
+    },
+    {
+      "candidate_id": "real-web-self-upgrade-001-candidate-003",
+      "title": "Agent activity workbench card",
+      "summary": "在工作台展示 agent 活动、工具请求、审批状态、拒绝原因、artifact 和证据等级。",
+      "source_refs": [
+        "https://operatorboard.dev/",
+        "https://xians.ai/",
+        "https://cordum.io/"
+      ],
+      "risk_level": "medium",
+      "expected_benefit": "让用户能直观看到控制层当前在做什么、等待什么、阻断了什么。",
+      "implementation_scope": "workbench",
+      "requires_user_approval": true,
+      "recommended_next_action": "create_backlog",
+      "blocked_from_execution": true,
+      "reason_blocked_from_execution": "must go through backlog_proposal and user approval"
+    },
+    {
+      "candidate_id": "real-web-self-upgrade-001-candidate-004",
+      "title": "Governance policy views",
+      "summary": "把 approval、permission、tool scope、denied action、auth health、Skill review-only 状态组织成可审核视图。",
+      "source_refs": [
+        "https://intellios.app/",
+        "https://www.governsai.com/",
+        "https://aberon.ai/"
+      ],
+      "risk_level": "medium",
+      "expected_benefit": "降低用户理解和审核治理规则的成本。",
+      "implementation_scope": "workbench",
+      "requires_user_approval": true,
+      "recommended_next_action": "create_backlog",
+      "blocked_from_execution": true,
+      "reason_blocked_from_execution": "must go through backlog_proposal and user approval"
+    },
+    {
+      "candidate_id": "real-web-self-upgrade-001-candidate-005",
+      "title": "Daily research source evidence quality gate",
+      "summary": "在 daily research 进入 artifact 前增加来源类型、freshness、confidence、unsupported_claims 和 human review 标记的强制校验。",
+      "source_refs": [
+        "https://cordum.io/",
+        "https://www.occp.ai/",
+        "https://agentoven.dev/"
+      ],
+      "risk_level": "medium",
+      "expected_benefit": "避免真实联网调研把低可信结果误写成高可信结论。",
+      "implementation_scope": "registry",
+      "requires_user_approval": true,
+      "recommended_next_action": "create_backlog",
+      "blocked_from_execution": true,
+      "reason_blocked_from_execution": "must go through backlog_proposal and user approval"
+    }
+  ],
+  "created_at": "2026-05-20T23:55:00+08:00"
+}

@@ -1,0 +1,83 @@
+{
+  "policy_id": "jiyuju-local-policy",
+  "description": "Project policy for the jiyuju adapter. Secrets stay denied; high-risk writes ask for approval.",
+  "default_decision": "ask",
+  "read": {
+    "default": "allow",
+    "*": "allow",
+    ".env": "deny",
+    ".env.*": "deny",
+    "**/.env": "deny",
+    "**/.env.*": "deny",
+    "*secret*": "deny",
+    "*token*": "deny",
+    "**/*secret*": "deny",
+    "**/*token*": "deny",
+    "**/secrets.*": "deny",
+    "project.private.config.json": "deny"
+  },
+  "edit": {
+    "default": "ask",
+    "allowed_files": "allow",
+    "outside_allowed_files": "deny",
+    ".env": "deny",
+    ".env.*": "deny",
+    "**/.env": "deny",
+    "**/.env.*": "deny",
+    "*secret*": "deny",
+    "*token*": "deny",
+    "**/*secret*": "deny",
+    "**/*token*": "deny",
+    "**/secrets.*": "deny",
+    "project.private.config.json": "deny"
+  },
+  "bash": {
+    "default": "ask",
+    "git status*": "allow",
+    "git diff*": "allow",
+    "npm test*": "allow",
+    "python -m unittest*": "allow",
+    "rm *": "ask",
+    "Remove-Item*": "ask",
+    "git commit*": "ask",
+    "git push*": "ask",
+    "rm -rf*": "deny",
+    "del /s*": "deny",
+    "format*": "deny",
+    "curl * | sh": "deny",
+    "Invoke-WebRequest * | iex": "deny"
+  },
+  "mcp": {
+    "db_read.*": "allow",
+    "db_read": "allow",
+    "db_write.*": "ask",
+    "db_write": "ask",
+    "feishu_submit_main_table": "ask",
+    "feishu.submit_approved_records_to_main_table": "ask",
+    "merge_to_main": "ask"
+  },
+  "external_directory": {
+    "default": "ask",
+    "*": "ask"
+  },
+  "pro_agents": {
+    "can_generate_artifact": true,
+    "can_generate_proposal": true,
+    "can_generate_executable_task_plan": false,
+    "can_modify_code": false,
+    "can_call_executor": false,
+    "can_approve": false
+  },
+  "skills": {
+    "default": "ask",
+    "install": "ask",
+    "package": "ask",
+    "enable": "ask",
+    "execute": "deny",
+    "call_executor": "deny",
+    "modify_business_code": "deny",
+    "generate_executable_task_plan": "deny",
+    "approve": "deny",
+    "auto_enable": "deny"
+  }
+}

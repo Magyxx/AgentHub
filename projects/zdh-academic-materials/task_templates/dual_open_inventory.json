@@ -1,0 +1,29 @@
+{
+  "template_id": "dual_open_inventory",
+  "description": "迁移接入后做一次 zdh 项目盘点，生成双开迁移检查清单。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "zdh-{scope}-inventory-001",
+      "title": "盘点 zdh {scope_name} 当前结构",
+      "role": "inventory-reviewer",
+      "executor": "simple_executor",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/zdh_inventory.md"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/zdh_inventory.md",
+        "task_kind": "zdh_dual_open_inventory",
+        "focus_dirs": [
+          "academic_management/",
+          "docs/",
+          "tools/"
+        ]
+      },
+      "success_criteria": [
+        "生成 zdh {scope_name} 的迁移盘点清单",
+        "区分控制层、业务层、运行产物和真实材料",
+        "标记必须由 Codex 或人工审批的关键节点"
+      ]
+    }
+  ]
+}

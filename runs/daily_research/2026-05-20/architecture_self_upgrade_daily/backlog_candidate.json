@@ -1,0 +1,20 @@
+{
+  "backlog_id": "arch-backlog-20260520-001",
+  "source_artifact_id": "architecture_self_upgrade_scout-2026-05-20-dry_run",
+  "source_agent_id": "architecture_self_upgrade_scout",
+  "project_id": "control_layer",
+  "title": "每日控制层自升级调研",
+  "summary": "每日控制层自升级调研 模式：dry_run 事实：本次运行未联网、未调用外部检索工具、未读取 secret，也未修改代码。 推断：检索多 Agent 编排、artifact 审核、权限审批、工具治理、checkpoint/audit 等控制层改进线索，并生成可供 Codex 评估的候选建议。 建议：先把产物保存为 artifact，再由 Codex evaluation 判断是否进入 backlog，最后等待用户审批。不得直接生成可执行 task_plan。",
+  "status": "pending_codex_evaluation",
+  "danger_level": "high",
+  "approval_required": true,
+  "approval_reason": "该建议涉及权限、审批、工具调用、执行器、merge 或 DB write 等高风险控制层边界",
+  "codex_decision": "not_evaluated",
+  "user_decision": "pending",
+  "next_action": "codex_evaluate",
+  "created_at": "2026-05-20T11:30:51.225775+00:00",
+  "updated_at": "2026-05-20T11:30:51.225775+00:00",
+  "status_history": [
+    "pending_codex_evaluation"
+  ]
+}

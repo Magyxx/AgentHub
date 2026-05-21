@@ -1,0 +1,16 @@
+{
+  "cache_id": "tool-cache-real-web-self-upgrade-001",
+  "tool_name": "web_search",
+  "query_hash": "manual-real-web-self-upgrade-001",
+  "query_summary": "AI coding agent control plane agent workflow orchestration approval audit checkpoint tool permission registry governance",
+  "mode": "real_tool",
+  "source_url_or_ref": "web_search://real-web-self-upgrade-001",
+  "raw_result_path": "runs/real-web-self-upgrade-001/tool_result.json",
+  "summary": "Single approved web_search returned 10 structured candidate sources about AI agent control planes, governance, approvals, audit, registry, and observability.",
+  "created_at": "2026-05-20T23:55:00+08:00",
+  "expires_at": "2026-06-03T23:55:00+08:00",
+  "evidence_level": "medium",
+  "failure_reason": null,
+  "requires_real_tool_run": false,
+  "reused_cache": false
+}

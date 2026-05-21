@@ -1,0 +1,38 @@
+{
+  "snapshot_id": "release-snapshot-rc-5-candidate",
+  "version": "rc-5-candidate",
+  "generated_at": "2026-05-21T08:22:51.921550+00:00",
+  "git_branch": "unknown",
+  "commit_candidate": "chore(control-layer): snapshot rc-5-candidate",
+  "tag_candidate": "rc-5-candidate",
+  "included_changes": [
+    "control-layer governance modules",
+    "architecture backlog and artifact review evidence",
+    "daily research runbook and tool request controls",
+    "evolution ledger and release snapshot policy"
+  ],
+  "excluded_changes": [
+    "D:/code/bytedance_comp business code",
+    "D:/code/road_to_boss business code",
+    ".env, token, credential, private files",
+    "automatic GitHub push or release creation"
+  ],
+  "test_results": [
+    "Run python -m unittest discover -s tests before release approval."
+  ],
+  "blocking_risks": [
+    "User approval is required before git add, commit, tag, push, or release.",
+    "Secret scan status must be reviewed before upload."
+  ],
+  "user_approval_status": "pending",
+  "auto_git_add": false,
+  "auto_commit": false,
+  "auto_push": false,
+  "auto_create_release": false,
+  "git_status": {
+    "available": false,
+    "branch": "unknown",
+    "status_short": "",
+    "failure_reason": "[WinError 2] 系统找不到指定的文件。"
+  }
+}

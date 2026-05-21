@@ -1,0 +1,53 @@
+{
+  "request_id": "bytedance-comp-draft-001",
+  "project_id": "bytedance_comp",
+  "mode": "review_only_application",
+  "business_repo_modified": false,
+  "external_skill_installed": false,
+  "skill_enabled": false,
+  "review_candidates": [
+    {
+      "skill_id": "project_onboarding_shadow_gate",
+      "requested_use": "review_only",
+      "enable_decision": "ask",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "approval_decision": "deny",
+      "allowed_output": "shadow onboarding and audit review notes only"
+    },
+    {
+      "skill_id": "task_plan_draft_reviewer",
+      "requested_use": "review_only",
+      "enable_decision": "ask",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "approval_decision": "deny",
+      "allowed_output": "draft task_plan review notes only"
+    },
+    {
+      "skill_id": "karpathy-coding-discipline",
+      "requested_use": "review_only",
+      "enable_decision": "ask",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "approval_decision": "deny",
+      "allowed_output": "coding discipline rubric and review notes only"
+    }
+  ],
+  "deferred": [
+    "artifact_review_hub",
+    "architecture_backlog_triage"
+  ],
+  "disabled_for_project": [
+    "skill_governance_packager",
+    "jiyuju_path_confirmation"
+  ],
+  "hard_denials": [
+    "install external andrej-karpathy-skills",
+    "enable any Skill to business execution",
+    "allow any Skill to call executor",
+    "allow any Skill to approve tasks",
+    "allow any Skill to generate executable task_plan",
+    "allow any Skill to modify D:/code/bytedance_comp"
+  ]
+}

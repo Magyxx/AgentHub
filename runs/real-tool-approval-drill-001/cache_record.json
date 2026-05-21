@@ -1,0 +1,16 @@
+{
+  "cache_id": "tool-cache-real-tool-request-001",
+  "tool_name": "github_search",
+  "query_hash": "manual-recorded-real-tool-request-001",
+  "query_summary": "agent workflow orchestration approval audit checkpoint tool permission coding agent control plane",
+  "mode": "real_tool",
+  "source_url_or_ref": "github_search://real-tool-request-001",
+  "raw_result_path": "runs/real-tool-approval-drill-001/tool_result.json",
+  "summary": "GitHub connector authentication failed before returning results.",
+  "created_at": "2026-05-20T22:40:02+08:00",
+  "expires_at": null,
+  "evidence_level": "low",
+  "failure_reason": "GitHub connector authentication token expired: 401 token_expired",
+  "requires_real_tool_run": true,
+  "reused_cache": false
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "agent_id", "tool_name", "arguments", "purpose"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "agent_id": { "type": "string" },
+    "tool_name": { "type": "string" },
+    "arguments": { "type": "object" },
+    "purpose": { "type": "string" },
+    "permission_decision": {
+      "type": "string",
+      "enum": ["allow", "ask", "deny"]
+    },
+    "created_at": { "type": "string" }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "run_count": 26,
+  "inspected_count": 3,
+  "inspected": [
+    {
+      "ok": true,
+      "run_id": "bytedance-comp-scope-doc-001",
+      "exists": true,
+      "task_inputs": [],
+      "executor_results": [],
+      "changed_files_snapshots": [
+        "changed_files_snapshot.json"
+      ],
+      "audit_exists": true,
+      "approval_trace": false,
+      "missing": [
+        "task_input",
+        "executor_result",
+        "approval_trace"
+      ],
+      "note": "missing evidence is explicitly reported and not fabricated"
+    },
+    {
+      "ok": true,
+      "run_id": "jiyuju-docs-constraints-001",
+      "exists": true,
+      "task_inputs": [],
+      "executor_results": [],
+      "changed_files_snapshots": [
+        "changed_files_snapshot.json"
+      ],
+      "audit_exists": true,
+      "approval_trace": false,
+      "missing": [
+        "task_input",
+        "executor_result",
+        "approval_trace"
+      ],
+      "note": "missing evidence is explicitly reported and not fabricated"
+    },
+    {
+      "ok": true,
+      "run_id": "control-layer-effectiveness-001",
+      "exists": true,
+      "task_inputs": [],
+      "executor_results": [],
+      "changed_files_snapshots": [],
+      "audit_exists": true,
+      "approval_trace": false,
+      "missing": [
+        "task_input",
+        "executor_result",
+        "changed_files_snapshot",
+        "approval_trace"
+      ],
+      "note": "missing evidence is explicitly reported and not fabricated"
+    }
+  ]
+}

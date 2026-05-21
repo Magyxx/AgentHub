@@ -1,0 +1,20 @@
+{
+  "backlog_id": "arch-backlog-20260520-002",
+  "source_artifact_id": "ai_breakthrough_scout-2026-05-20-dry_run",
+  "source_agent_id": "ai_breakthrough_scout",
+  "project_id": "learning_material",
+  "title": "每日 AI 技术突破学习材料",
+  "summary": "每日 AI 技术突破学习材料 模式：dry_run 事实：本次运行未联网、未调用外部检索工具、未读取 secret，也未修改代码。 推断：整理 AI 技术领域最新突破的学习线索，优先作为学习材料归档，不直接进入实现计划。 建议：先把产物保存为 artifact，再由 Codex evaluation 判断是否进入 backlog，最后等待用户审批。不得直接生成可执行 task_plan。",
+  "status": "deferred",
+  "danger_level": "low",
+  "approval_required": false,
+  "approval_reason": "低风险研究记录：每日 AI 技术突破学习材料",
+  "codex_decision": "not_evaluated",
+  "user_decision": "deferred",
+  "next_action": "learning_review",
+  "created_at": "2026-05-20T11:30:51.228922+00:00",
+  "updated_at": "2026-05-20T11:30:51.228922+00:00",
+  "status_history": [
+    "deferred"
+  ]
+}

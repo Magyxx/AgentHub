@@ -1,0 +1,16 @@
+{
+  "cache_id": "tool-cache-4f7c723b-c221-4e6b-95b2-8910df379ad2",
+  "tool_name": "github_search",
+  "query_hash": "f3b08dad4b2fd7d8147a8aaa2959dfa61258e77582acb983209dbc4a477c64d2",
+  "query_summary": "q=agent orchestration checkpoint audit",
+  "mode": "dry_run",
+  "source_url_or_ref": null,
+  "raw_result_path": "runs\\tool-integration-readiness-001\\tool_cache\\2026-05-20\\tool-cache-4f7c723b-c221-4e6b-95b2-8910df379ad2.raw.txt",
+  "summary": "Dry-run cache verifies storage only; no network was queried.",
+  "created_at": "2026-05-20T14:15:09.362422+00:00",
+  "expires_at": null,
+  "evidence_level": "low",
+  "failure_reason": null,
+  "requires_real_tool_run": true,
+  "reused_cache": false
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tool Request Queue Record",
+  "type": "object",
+  "required": [
+    "tool_request_id",
+    "source_id",
+    "request_type",
+    "purpose",
+    "project_id",
+    "risk_level",
+    "auth_status",
+    "decision_state",
+    "required_user_inputs",
+    "allowed_outputs",
+    "forbidden_actions",
+    "created_at"
+  ],
+  "properties": {
+    "tool_request_id": { "type": "string" },
+    "source_id": { "type": "string" },
+    "request_type": {
+      "type": "string",
+      "enum": ["real_tool_request", "repo_read_request", "auth_maintenance_request"]
+    },
+    "purpose": { "type": "string" },
+    "project_id": { "type": "string" },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "auth_status": {
+      "type": "string",
+      "enum": ["healthy", "unknown", "expired", "missing", "disabled", "not_required"]
+    },
+    "decision_state": {
+      "type": "string",
+      "enum": ["pending", "approved_once", "consumed", "completed", "rejected", "deferred", "expired", "blocked"]
+    },
+    "required_user_inputs": { "type": "array", "items": { "type": "string" } },
+    "allowed_outputs": { "type": "array", "items": { "type": "string" } },
+    "forbidden_actions": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string" },
+    "expires_at": { "type": ["string", "null"] },
+    "decision_at": { "type": ["string", "null"] },
+    "decision_reason": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

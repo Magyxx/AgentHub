@@ -1,0 +1,21 @@
+{
+  "request_id": "real-tool-request-001",
+  "tool_name": "github_search",
+  "mode": "real_tool",
+  "query": "agent workflow orchestration approval audit checkpoint tool permission coding agent control plane",
+  "purpose": "为控制层自升级调研寻找公开项目或实践参考",
+  "status": "failed",
+  "network_attempted": true,
+  "network_executed": false,
+  "result_count": 0,
+  "results": [],
+  "raw_error": {
+    "status": 401,
+    "code": "token_expired",
+    "message": "Provided authentication token is expired. Please try signing in again."
+  },
+  "failure_reason": "GitHub connector authentication token expired: 401 token_expired",
+  "no_retry": true,
+  "no_fabrication": true,
+  "created_at": "2026-05-20T22:40:02+08:00"
+}

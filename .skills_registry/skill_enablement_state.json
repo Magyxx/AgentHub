@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-05-20",
+  "business_execution_enabled": false,
+  "external_skill_installed": false,
+  "skills": {
+    "architecture_backlog_triage": {
+      "level": "level_1_review_only",
+      "enabled_for": [
+        "artifact_review",
+        "backlog_review",
+        "proposal_review"
+      ],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    },
+    "artifact_review_hub": {
+      "level": "level_1_review_only",
+      "enabled_for": [
+        "artifact_review",
+        "daily_research_review",
+        "backlog_candidate_review"
+      ],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    },
+    "karpathy-coding-discipline": {
+      "level": "level_1_review_only",
+      "enabled_for": [
+        "task_plan_review",
+        "allowed_files_review",
+        "risk_review",
+        "diff_review_dry_run",
+        "retry_review_dry_run"
+      ],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    },
+    "project_onboarding_shadow_gate": {
+      "level": "level_1_review_only",
+      "enabled_for": [
+        "shadow_onboarding_review",
+        "path_confirmation_review",
+        "project_profile_review"
+      ],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    },
+    "task_plan_draft_reviewer": {
+      "level": "level_1_review_only",
+      "enabled_for": [
+        "task_plan_review",
+        "allowed_files_review",
+        "risk_review",
+        "success_criteria_review"
+      ],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    },
+    "jiyuju_path_confirmation": {
+      "level": "disabled",
+      "enabled_for": [],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    },
+    "skill_governance_packager": {
+      "level": "disabled",
+      "enabled_for": [],
+      "business_execution": false,
+      "execute": "deny",
+      "call_executor": "deny",
+      "modify_business_code": "deny",
+      "generate_executable_task_plan": "deny",
+      "approve": "deny",
+      "requires_user_approval_for_higher_level": true
+    }
+  }
+}

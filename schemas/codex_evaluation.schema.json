@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodexEvaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluation_id",
+    "artifact_id",
+    "source_artifact_id",
+    "decision",
+    "risk_level",
+    "fits_control_layer",
+    "requires_user_approval",
+    "evidence_gaps",
+    "recommended_next_action",
+    "rationale",
+    "risks",
+    "created_at"
+  ],
+  "properties": {
+    "evaluation_id": { "type": "string" },
+    "artifact_id": { "type": "string" },
+    "source_artifact_id": { "type": "string" },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "adopt",
+        "partial",
+        "candidate",
+        "defer",
+        "reject",
+        "accept",
+        "partially_accept",
+        "learning_only"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "fits_control_layer": { "type": "boolean" },
+    "requires_user_approval": { "type": "boolean" },
+    "evidence_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommended_next_action": {
+      "type": "string",
+      "enum": ["create_backlog", "learning_archive", "defer", "reject"]
+    },
+    "rationale": { "type": "string" },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "created_at": { "type": "string" }
+  }
+}

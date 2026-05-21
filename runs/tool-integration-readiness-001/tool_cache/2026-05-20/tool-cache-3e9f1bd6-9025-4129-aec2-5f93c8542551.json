@@ -1,0 +1,16 @@
+{
+  "cache_id": "tool-cache-3e9f1bd6-9025-4129-aec2-5f93c8542551",
+  "tool_name": "web_search",
+  "query_hash": "b7d473fd95a74f0585057ae9868c0cc9655ef0b7d123418e763be8096c6e5b3c",
+  "query_summary": "q=AI breakthroughs",
+  "mode": "fixture",
+  "source_url_or_ref": null,
+  "raw_result_path": null,
+  "summary": "Fixture failure record verifies failure_reason persistence.",
+  "created_at": "2026-05-20T14:15:09.364890+00:00",
+  "expires_at": null,
+  "evidence_level": "medium",
+  "failure_reason": "fixture source intentionally unavailable",
+  "requires_real_tool_run": true,
+  "reused_cache": false
+}

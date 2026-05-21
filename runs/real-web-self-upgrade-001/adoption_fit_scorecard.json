@@ -1,0 +1,94 @@
+{
+  "run_id": "real-web-self-upgrade-001",
+  "mode": "report_only",
+  "proposal_created": false,
+  "task_plan_created": false,
+  "business_repo_modified": false,
+  "candidates": [
+    {
+      "candidate_id": "daily_research_source_evidence_quality_gate",
+      "title": "Daily research source evidence quality gate",
+      "scores": {
+        "control_layer_alignment": 5,
+        "implementation_simplicity": 4,
+        "risk_control": 5,
+        "evidence_strength": 4,
+        "immediate_utility": 4,
+        "long_term_value": 5,
+        "coupling_impact": 5
+      },
+      "total_score": 32,
+      "fit_level": "high",
+      "recommended_decision": "accept_to_backlog",
+      "reason": "Directly protects the real-tool self-upgrade loop from low-quality or misclassified evidence, and can start as schema/dry-run validation."
+    },
+    {
+      "candidate_id": "agent_session_audit_standardization",
+      "title": "Agent session audit 标准化",
+      "scores": {
+        "control_layer_alignment": 5,
+        "implementation_simplicity": 4,
+        "risk_control": 4,
+        "evidence_strength": 3,
+        "immediate_utility": 5,
+        "long_term_value": 5,
+        "coupling_impact": 4
+      },
+      "total_score": 30,
+      "fit_level": "high",
+      "recommended_decision": "accept_to_backlog",
+      "reason": "Improves traceability across task intake, dispatcher, tool requests, checkpoints, artifacts, evaluations, and release snapshots."
+    },
+    {
+      "candidate_id": "project_tool_mcp_allowlist_registry",
+      "title": "Project-level tool / MCP allowlist registry",
+      "scores": {
+        "control_layer_alignment": 5,
+        "implementation_simplicity": 3,
+        "risk_control": 3,
+        "evidence_strength": 3,
+        "immediate_utility": 4,
+        "long_term_value": 5,
+        "coupling_impact": 3
+      },
+      "total_score": 26,
+      "fit_level": "high",
+      "recommended_decision": "accept_to_backlog",
+      "reason": "Strengthens project-level tool isolation, but touches permission and tool governance, so it must start with docs/schema and red-team tests."
+    },
+    {
+      "candidate_id": "agent_activity_workbench_card",
+      "title": "Agent activity workbench card",
+      "scores": {
+        "control_layer_alignment": 4,
+        "implementation_simplicity": 3,
+        "risk_control": 4,
+        "evidence_strength": 3,
+        "immediate_utility": 3,
+        "long_term_value": 4,
+        "coupling_impact": 3
+      },
+      "total_score": 24,
+      "fit_level": "medium",
+      "recommended_decision": "defer",
+      "reason": "Useful for visibility, but should wait until audit fields and source evidence gates are stable."
+    },
+    {
+      "candidate_id": "governance_policy_views",
+      "title": "Governance policy views",
+      "scores": {
+        "control_layer_alignment": 4,
+        "implementation_simplicity": 3,
+        "risk_control": 4,
+        "evidence_strength": 3,
+        "immediate_utility": 2,
+        "long_term_value": 4,
+        "coupling_impact": 3
+      },
+      "total_score": 23,
+      "fit_level": "medium",
+      "recommended_decision": "defer",
+      "reason": "Helpful for policy understanding, but current runbooks, matrix documents, and evolution ledger already cover the short-term need."
+    }
+  ]
+}

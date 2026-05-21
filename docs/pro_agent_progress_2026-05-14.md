@@ -1,0 +1,21 @@
+# Pro Agent 进度日志 - 2026-05-14
+
+- 节点 1：纠正目标位置，确认长期 DeepSeek Pro 能力应放在 `D:\code\Muti-agent-Architecture` 控制层，而不是 `bytedance_comp` 产品原型。
+- 节点 2：准备在控制层新增长期 Pro Agent 注册表、SQLite 会话记忆、外部工具层、CLI 私聊入口和 DeepSeek Pro 工具说明文档。
+- 节点 3：新增 `orchestrator/external_tools.py`，提供宿主工具注册表和 `github_repo_search`、`url_fetch`、`codex_evaluation_handoff`。
+- 节点 4：新增 `orchestrator/pro_agents.py`，提供四个长期 DeepSeek Pro、SQLite 私聊记录、长期记忆和工具说明生成能力。
+- 节点 5：新增 `orchestrator/pro_agent_cli.py`，提供 `list/chat/history/manual/tool` CLI 入口，让用户可以单独和每个 Pro Agent 对话。
+- 节点 6：新增 `docs/长期DeepSeekPro研究员.md`，说明长期 Pro Agent 位于控制层，不属于具体产品项目。
+- 节点 7：新增 `tests/test_pro_agents.py`，覆盖 Pro Agent 注册、私聊持久化和工具注册表。
+- 节点 8：修正测试隔离和 Windows SQLite 连接关闭问题，避免单测误用真实 DeepSeek key，也避免临时数据库文件被锁。
+- 节点 9：由 DeepSeek Pro 生成 `docs/deepseek_pro_tool_manual.md`，记录工具请求、宿主执行、会话记忆和密钥/额度/引用/版权风险控制。
+- 节点 10：新增控制层并行派发能力 `chat_many` 和 CLI `parallel`，支持四个长期 Pro 同时执行默认研究任务。
+- 节点 11：新增 `orchestrator/pro_agent_workbench.py` 本地私聊工作台，让用户在 `Muti-agent-Architecture` 内查看四个 Pro、单独对话、查看历史、运行工具和一键并行研究。
+- 节点 12：启动并验证本地工作台 `http://127.0.0.1:8777/`，确认端口开放且 `/api/agents` 能返回四个长期 Pro。
+- 节点 13：实际运行 `python -m orchestrator.pro_agent_cli parallel --default-briefs --max-workers 4`，四个 DeepSeek Pro 已并行完成第一轮回复并写入各自长期私聊历史。
+- 节点 14：根据竞品 Pro 的工具请求，增强宿主工具 `github_repo_search` 的排序/更新时间字段，并新增 `github_readme_fetch`。
+- 节点 15：新增自动竞品研究闭环 `workflow competitor-scout`：工具自动执行、结果回填给 Pro、生成详细报告，再由 Codex 控制层输出采用/弃用评估，等待用户审批。
+- 节点 16：在本地工作台右侧新增“竞品闭环”按钮，调用同一套控制层流程并展示 Pro 报告和 Codex 评估。
+- 节点 17：烟测发现长关键词 GitHub 搜索可能为空，因此新增 `github_repo_fetch`，并把竞品工具计划改成“直接取已知仓库 + 宽关键词搜索 + 官网抓取 + README 抓取”。
+- 节点 18：重启 `http://127.0.0.1:8777/` 工作台并通过 `/api/workflows/competitor-scout` 实测闭环，确认能返回真实工具数据、Pro 报告和 Codex 评估。
+- 节点 14：从架构层补齐长期角色生命周期：新增 SQLite `pro_agent_roles` 注册表，支持自定义长期角色、删除角色、清空记忆，同时保持 `deepseek_flash` 和 `deepseek_pro_1/2/3` 短期 executor 调用不变。

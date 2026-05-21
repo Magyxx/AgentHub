@@ -1,0 +1,63 @@
+{
+  "template_id": "feature_iteration",
+  "description": "zdh 学术材料管理系统功能迭代模板，覆盖中坚分析、Codex 关键审查和最小代码改造。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "zdh-{feature}-product-analysis-001",
+      "title": "分析 {feature_name} 产品和数据边界",
+      "role": "product-analyst",
+      "executor": "mid_executor_1",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/product_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/product_analysis.md",
+        "task_kind": "zdh_feature_product_analysis"
+      },
+      "success_criteria": [
+        "说明 {feature_name} 是否涉及真实材料、数据库、导出、评分或公网部署",
+        "标记需要 Codex 或人工审批的风险点"
+      ]
+    },
+    {
+      "task_id_pattern": "zdh-{feature}-technical-analysis-001",
+      "title": "分析 {feature_name} 技术拆分",
+      "role": "technical-analyst",
+      "executor": "mid_executor_2",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/technical_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/technical_analysis.md",
+        "task_kind": "zdh_feature_technical_analysis"
+      },
+      "success_criteria": [
+        "说明 {feature_name} 涉及 routes、models、document_filler、excel profiles 或 tools 的哪些边界",
+        "给出 allowed_files 建议，不直接改代码"
+      ]
+    },
+    {
+      "task_id_pattern": "zdh-{feature}-codex-critical-review-001",
+      "title": "Codex 关键审查 {feature_name}",
+      "role": "principal-reviewer",
+      "executor": "approval_reviewer_executor",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/codex_critical_review.md"
+      ],
+      "dependencies": [
+        "zdh-{feature}-product-analysis-001",
+        "zdh-{feature}-technical-analysis-001"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/codex_critical_review.md",
+        "task_kind": "zdh_codex_critical_review"
+      },
+      "success_criteria": [
+        "审查 {feature_name} 是否可以进入代码改造",
+        "检查是否触碰真实材料、数据库迁移、批量覆盖、导出或公网部署",
+        "不能自动批准高风险操作"
+      ],
+      "needs_approval": true
+    }
+  ]
+}

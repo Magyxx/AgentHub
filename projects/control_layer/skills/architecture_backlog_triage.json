@@ -1,0 +1,23 @@
+{
+  "skill_id": "architecture_backlog_triage",
+  "name": "Architecture Backlog Triage",
+  "purpose": "Track self-upgrade suggestions as JSONL backlog records.",
+  "source_path": "orchestrator/architecture_backlog.py",
+  "status": "draft",
+  "scope": "control_layer",
+  "risk_level": "medium",
+  "load_policy": "manual",
+  "allowed_projects": ["control_layer"],
+  "tags": ["architecture", "backlog", "approval"],
+  "permissions": {
+    "can_read_context": true,
+    "can_generate_artifact": true,
+    "can_generate_proposal": true,
+    "can_generate_executable_task_plan": false,
+    "can_modify_code": false,
+    "can_call_executor": false,
+    "can_approve": false,
+    "can_auto_enable": false
+  },
+  "requires_approval_for_enable": true
+}

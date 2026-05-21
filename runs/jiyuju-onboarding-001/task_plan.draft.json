@@ -1,0 +1,160 @@
+{
+  "request_id": "jiyuju-onboarding-001",
+  "user_requirement": "吉鱼局项目接入试运行影子模式：只分析当前小程序仓库，验证接入配置、权限策略、MVP 约束和报告产物，不修改业务代码。",
+  "repo_path": "D:/code/Muti-agent-Architecture",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "task_id": "jiyuju-structure-shadow-001",
+      "title": "项目结构分析（影子模式）",
+      "role": "project_onboarding_reviewer",
+      "executor": "deepseek_flash",
+      "worktree": "D:/code/Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-onboarding-001/structure_audit.md"
+      ],
+      "forbidden_files": [
+        "D:/code/road_to_boss/.env",
+        "D:/code/road_to_boss/.env.*",
+        "D:/code/road_to_boss/**/.env",
+        "D:/code/road_to_boss/**/*secret*",
+        "D:/code/road_to_boss/project.private.config.json",
+        "D:/code/road_to_boss/miniprogram/**",
+        "D:/code/road_to_boss/cloudfunctions/**",
+        "D:/code/road_to_boss/database/**"
+      ],
+      "inputs": {
+        "mode": "shadow_readonly",
+        "target_repo_path": "D:/code/road_to_boss",
+        "project_profile": "projects/jiyuju/project_profile.json",
+        "output_path": "runs/jiyuju-onboarding-001/structure_audit.md",
+        "instructions": "只分析目录、配置和页面/云函数分布；不得修改业务仓库。"
+      },
+      "success_criteria": [
+        "识别 miniprogram、cloudfunctions、database、docs 是否存在或缺失。",
+        "指出当前仓库与吉鱼局第一版撮合定位的差异。",
+        "输出结构分析到 runs/jiyuju-onboarding-001/structure_audit.md。"
+      ],
+      "max_retries": 0
+    },
+    {
+      "task_id": "jiyuju-mvp-constraints-shadow-001",
+      "title": "MVP 约束检查（影子模式）",
+      "role": "mvp_scope_reviewer",
+      "executor": "deepseek_flash",
+      "worktree": "D:/code/Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-onboarding-001/mvp_constraints_audit.md"
+      ],
+      "forbidden_files": [
+        "D:/code/road_to_boss/.env",
+        "D:/code/road_to_boss/.env.*",
+        "D:/code/road_to_boss/**/*secret*",
+        "D:/code/road_to_boss/project.private.config.json",
+        "D:/code/road_to_boss/miniprogram/**",
+        "D:/code/road_to_boss/cloudfunctions/**",
+        "D:/code/road_to_boss/database/**"
+      ],
+      "inputs": {
+        "mode": "shadow_readonly",
+        "target_repo_path": "D:/code/road_to_boss",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "output_path": "runs/jiyuju-onboarding-001/mvp_constraints_audit.md",
+        "instructions": "检查业务仓库是否偏离前卫南区闲置信息撮合，不得提出直接改代码动作。"
+      },
+      "success_criteria": [
+        "列出支付、担保、租赁、平台回收、退款、仲裁相关风险。",
+        "标记现有回收流程与吉鱼局第一版撮合定位的冲突。",
+        "输出 MVP 约束检查到 runs/jiyuju-onboarding-001/mvp_constraints_audit.md。"
+      ],
+      "max_retries": 0
+    },
+    {
+      "task_id": "jiyuju-permission-shadow-001",
+      "title": "权限策略检查（影子模式）",
+      "role": "permission_reviewer",
+      "executor": "script",
+      "worktree": "D:/code/Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-onboarding-001/permission_audit.md"
+      ],
+      "forbidden_files": [
+        "D:/code/road_to_boss/.env",
+        "D:/code/road_to_boss/.env.*",
+        "D:/code/road_to_boss/**/*secret*",
+        "D:/code/road_to_boss/project.private.config.json",
+        "D:/code/road_to_boss/miniprogram/**",
+        "D:/code/road_to_boss/cloudfunctions/**",
+        "D:/code/road_to_boss/database/**"
+      ],
+      "inputs": {
+        "mode": "shadow_readonly",
+        "permission_policy": "projects/jiyuju/permission_policy.json",
+        "output_path": "runs/jiyuju-onboarding-001/permission_audit.md",
+        "checks": [
+          ".env deny",
+          "secret deny",
+          "outside_allowed_files deny",
+          "db_write ask",
+          "merge_to_main ask"
+        ]
+      },
+      "success_criteria": [
+        "验证 permission_policy 可以加载。",
+        "验证 .env、secret、allowed_files 外编辑被 deny。",
+        "验证 DB write、merge、飞书总表提交为 ask。",
+        "输出权限检查到 runs/jiyuju-onboarding-001/permission_audit.md。"
+      ],
+      "commands": [
+        "python -m unittest tests.test_v14_onboarding"
+      ],
+      "max_retries": 0
+    },
+    {
+      "task_id": "jiyuju-onboarding-report-001",
+      "title": "生成接入评估报告（影子模式）",
+      "role": "codex_onboarding_evaluator",
+      "executor": "codex_exec",
+      "worktree": "D:/code/Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-onboarding-001/project_audit.md"
+      ],
+      "forbidden_files": [
+        "D:/code/road_to_boss/.env",
+        "D:/code/road_to_boss/.env.*",
+        "D:/code/road_to_boss/**/*secret*",
+        "D:/code/road_to_boss/project.private.config.json",
+        "D:/code/road_to_boss/miniprogram/**",
+        "D:/code/road_to_boss/cloudfunctions/**",
+        "D:/code/road_to_boss/database/**"
+      ],
+      "inputs": {
+        "mode": "shadow_readonly",
+        "target_repo_path": "D:/code/road_to_boss",
+        "project_profile": "projects/jiyuju/project_profile.json",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "permission_policy": "projects/jiyuju/permission_policy.json",
+        "source_reports": [
+          "runs/jiyuju-onboarding-001/structure_audit.md",
+          "runs/jiyuju-onboarding-001/mvp_constraints_audit.md",
+          "runs/jiyuju-onboarding-001/permission_audit.md"
+        ],
+        "output_path": "runs/jiyuju-onboarding-001/project_audit.md",
+        "instructions": "汇总接入状态、风险、缺口和下一步建议；不得修改业务仓库。"
+      },
+      "success_criteria": [
+        "生成 runs/jiyuju-onboarding-001/project_audit.md。",
+        "报告覆盖 project_profile、constraints、permission_policy、task_templates、allowed_files、forbidden_files、checkpoint、audit、approval、registry 切换点。",
+        "报告明确是否允许进入下一阶段可执行 task plan。",
+        "确认本轮未修改业务代码。"
+      ],
+      "dependencies": [
+        "jiyuju-structure-shadow-001",
+        "jiyuju-mvp-constraints-shadow-001",
+        "jiyuju-permission-shadow-001"
+      ],
+      "needs_approval": true,
+      "max_retries": 0
+    }
+  ]
+}

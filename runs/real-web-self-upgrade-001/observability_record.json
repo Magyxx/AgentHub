@@ -1,0 +1,17 @@
+{
+  "tool_call_id": "tool-call-real-web-self-upgrade-001",
+  "tool_name": "web_search",
+  "agent_id": "architecture_self_upgrade_scout",
+  "mode": "real_tool",
+  "started_at": "2026-05-20T23:55:00+08:00",
+  "ended_at": "2026-05-20T23:55:03+08:00",
+  "duration_ms": 3000,
+  "status": "success",
+  "risk_level": "low",
+  "permission_decision": "allow",
+  "cache_hit": false,
+  "result_count": 10,
+  "failure_reason": null,
+  "estimated_cost": 0.0,
+  "network_executed": true
+}

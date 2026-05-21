@@ -1,0 +1,13 @@
+{
+  "request_id": "github-repo-read-request-001",
+  "source_id": "github_repo_read",
+  "decision": "pending",
+  "reason": "target_repo and target_path require user confirmation before reading an authorized repository",
+  "required_user_input": [
+    "target_repo",
+    "target_path",
+    "approve_once / reject / defer"
+  ],
+  "repo_read_executed": false,
+  "created_at": "2026-05-20T23:45:00+08:00"
+}

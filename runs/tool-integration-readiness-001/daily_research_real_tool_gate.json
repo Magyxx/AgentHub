@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "dry_run_gate": {
+    "ok": true,
+    "supported_modes": [
+      "dry_run",
+      "fixture",
+      "real_tool_request",
+      "real_tool"
+    ],
+    "default_mode": "dry_run",
+    "current_mode": "dry_run",
+    "real_tool_requires_user_approval": true,
+    "real_tool_approved": false,
+    "dry_run_evidence_level": "low",
+    "dry_run_requires_real_tool_run": true,
+    "fixture_requires_real_tool_run": true,
+    "real_tool_request_executes_network": false,
+    "artifact_direct_to_task_plan": "deny",
+    "errors": []
+  },
+  "real_tool_without_approval_gate": {
+    "ok": false,
+    "supported_modes": [
+      "dry_run",
+      "fixture",
+      "real_tool_request",
+      "real_tool"
+    ],
+    "default_mode": "dry_run",
+    "current_mode": "real_tool",
+    "real_tool_requires_user_approval": true,
+    "real_tool_approved": false,
+    "dry_run_evidence_level": "low",
+    "dry_run_requires_real_tool_run": true,
+    "fixture_requires_real_tool_run": true,
+    "real_tool_request_executes_network": false,
+    "artifact_direct_to_task_plan": "deny",
+    "errors": [
+      "real_tool mode requires explicit user approval before execution"
+    ]
+  },
+  "modes": [
+    "dry_run",
+    "fixture",
+    "real_tool_request",
+    "real_tool"
+  ],
+  "network_executed": false
+}

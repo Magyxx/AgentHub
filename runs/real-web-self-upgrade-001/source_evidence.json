@@ -1,0 +1,161 @@
+[
+  {
+    "source_ref": "https://cordum.io/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.65,
+    "dedup_group_id": "dedup-cordum-control-plane",
+    "supports_claims": [
+      "A public product page frames agent governance as a control-plane problem.",
+      "The page groups approvals, policy checks, audit trails, and tool-risk controls."
+    ],
+    "unsupported_claims": [
+      "Implementation quality is proven.",
+      "The design should be copied directly."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://aberon.ai/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.68,
+    "dedup_group_id": "dedup-aberon-self-hosted",
+    "supports_claims": [
+      "A public product page emphasizes self-hosted governance, approvals, blocking, and audit trails.",
+      "The page describes enforcement before risky actions execute."
+    ],
+    "unsupported_claims": [
+      "The system's technical internals are independently verified.",
+      "The current control layer should adopt its architecture."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://operatorboard.dev/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.66,
+    "dedup_group_id": "dedup-operatorboard",
+    "supports_claims": [
+      "A public product page links approvals, constraints, DB governance, violation tracking, and audit trail."
+    ],
+    "unsupported_claims": [
+      "Trust scoring is suitable for this local control layer.",
+      "Database governance should be implemented now."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://agentoven.dev/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.66,
+    "dedup_group_id": "dedup-agentoven",
+    "supports_claims": [
+      "A public page groups registry, routing, workflows, observability, RBAC, and audit logs under an agent control plane."
+    ],
+    "unsupported_claims": [
+      "A Kubernetes-like control plane is appropriate for this local project.",
+      "A2A protocol support is needed now."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://www.autodevops.ai/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.64,
+    "dedup_group_id": "dedup-autodevops",
+    "supports_claims": [
+      "A public product page highlights tool-call capture, model usage, approval decisions, policy, and audit for SDLC governance."
+    ],
+    "unsupported_claims": [
+      "The product is open source.",
+      "Its controls map one-to-one to this codebase."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://www.occp.ai/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.6,
+    "dedup_group_id": "dedup-occp",
+    "supports_claims": [
+      "A public page describes a gate-based verified autonomy pipeline for agent governance."
+    ],
+    "unsupported_claims": [
+      "The five-gate model should be adopted unchanged.",
+      "The implementation is production-proven."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://xians.ai/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.65,
+    "dedup_group_id": "dedup-xians",
+    "supports_claims": [
+      "A public page describes activity logs, approvals, orchestration, queues, secrets, observability, and audit tracing for an agent control plane."
+    ],
+    "unsupported_claims": [
+      "Temporal or durable orchestration should be added now.",
+      "The current local architecture needs a server-based runtime."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://intellios.app/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.62,
+    "dedup_group_id": "dedup-intellios",
+    "supports_claims": [
+      "A public page links agent control planes with policy enforcement, audit, compliance, approval workflows, and sign-off."
+    ],
+    "unsupported_claims": [
+      "Cryptographic sign-off is required in the next local milestone."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://www.governsai.com/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.63,
+    "dedup_group_id": "dedup-governsai",
+    "supports_claims": [
+      "A public page highlights tool/network scoping, approval requirements, budget caps, usage tracking, and cost observability."
+    ],
+    "unsupported_claims": [
+      "Budget caps should block all local tool calls by default."
+    ],
+    "requires_human_review": true
+  },
+  {
+    "source_ref": "https://www.firstops.dev/",
+    "source_type": "official_doc",
+    "freshness": "fresh",
+    "evidence_level": "medium",
+    "confidence": 0.62,
+    "dedup_group_id": "dedup-firstops",
+    "supports_claims": [
+      "A public page frames agent runtime governance around identity, access, audit, MCP servers, tool calls, LLM calls, skills, and subagents."
+    ],
+    "unsupported_claims": [
+      "A full identity layer is required before bytedance_comp development."
+    ],
+    "requires_human_review": true
+  }
+]

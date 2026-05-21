@@ -1,0 +1,60 @@
+{
+  "template_id": "miniprogram_feature",
+  "description": "吉鱼局小程序功能开发模板，覆盖云函数、页面 patch 和 QA 边界审查。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "cloud-{feature}-function-001",
+      "title": "实现 {feature_name} 云函数",
+      "role": "backend",
+      "executor": "default_executor",
+      "allowed_file_patterns": [
+        "cloudfunctions/{feature}/index.js",
+        "cloudfunctions/{feature}/package.json"
+      ],
+      "success_criteria": [
+        "只实现 {feature_name} 相关云函数逻辑",
+        "不直接操作生产环境数据",
+        "涉及写库时必须返回 need_review 或走审批"
+      ]
+    },
+    {
+      "task_id_pattern": "page-{page}-{feature}-entry-001",
+      "title": "增加 {feature_name} 页面入口",
+      "role": "frontend",
+      "executor": "patch_executor",
+      "allowed_file_patterns": [
+        "miniprogram/pages/{page}/index.wxml",
+        "miniprogram/pages/{page}/index.wxss",
+        "miniprogram/pages/{page}/index.js",
+        "miniprogram/pages/{page}/index.json"
+      ],
+      "dependencies": [
+        "cloud-{feature}-function-001"
+      ],
+      "success_criteria": [
+        "只在 {page} 页面增加 {feature_name} 入口",
+        "不引入支付、担保、租赁、退款、仲裁承诺",
+        "不暴露 openid"
+      ]
+    },
+    {
+      "task_id_pattern": "qa-{feature}-boundary-review-001",
+      "title": "审查 {feature_name} 产品和工程边界",
+      "role": "qa",
+      "executor": "script_executor",
+      "allowed_file_patterns": [
+        "runs/{request_id}/review_report.json"
+      ],
+      "dependencies": [
+        "page-{page}-{feature}-entry-001"
+      ],
+      "commands": [
+        "python -c \"import json, pathlib; pathlib.Path('runs/{request_id}').mkdir(parents=True, exist_ok=True); pathlib.Path('runs/{request_id}/review_report.json').write_text(json.dumps({{'feature':'{feature}','status':'need_manual_review'}}, ensure_ascii=False), encoding='utf-8')\""
+      ],
+      "success_criteria": [
+        "生成 {feature_name} 边界审查报告",
+        "检查是否触碰担保、租赁、退款、仲裁、支付、生产环境限制"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[project]
+name = "multi-agent-architecture"
+version = "0.1.0"
+description = "Local-first Codex + LangGraph multi-agent engineering system skeleton."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

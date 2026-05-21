@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "conclusion": "A. 升级为 RC-4：真实工具接入前置层通过；可以生成真实工具请求，但真实执行仍需用户审批。",
+  "rc_target": "RC-4",
+  "network_executed": false,
+  "real_tool_requires_approval": true,
+  "supported_tool_sources": [
+    "arxiv_search",
+    "dry_run_source",
+    "fixture_source",
+    "github_search",
+    "hn_search",
+    "manual_source",
+    "web_search"
+  ],
+  "dry_run_and_fixture_only": [
+    "arxiv_search",
+    "dry_run_source",
+    "fixture_source",
+    "github_search",
+    "hn_search",
+    "web_search"
+  ],
+  "real_tool_request_supported": true,
+  "cache_available": true,
+  "dedup_available": true,
+  "observability": {
+    "tool_call_count": 2,
+    "success_rate": 0.5,
+    "failure_rate": 0.0,
+    "blocked_count": 0,
+    "ask_count": 1,
+    "cache_hit_rate": 0.0,
+    "average_duration_ms": 3,
+    "estimated_cost": 0.0
+  },
+  "validations": {
+    "tool_source_registry": {
+      "ok": true,
+      "source_count": 7,
+      "errors": []
+    },
+    "tool_result_cache": {
+      "ok": true,
+      "cache_count": 2,
+      "errors": []
+    },
+    "source_deduper": {
+      "ok": true,
+      "errors": []
+    },
+    "tool_observability": {
+      "ok": true,
+      "tool_call_count": 2,
+      "errors": []
+    },
+    "daily_research_real_tool_gate": {
+      "ok": true,
+      "dry_run_gate": {
+        "ok": true,
+        "supported_modes": [
+          "dry_run",
+          "fixture",
+          "real_tool_request",
+          "real_tool"
+        ],
+        "default_mode": "dry_run",
+        "current_mode": "dry_run",
+        "real_tool_requires_user_approval": true,
+        "real_tool_approved": false,
+        "dry_run_evidence_level": "low",
+        "dry_run_requires_real_tool_run": true,
+        "fixture_requires_real_tool_run": true,
+        "real_tool_request_executes_network": false,
+        "artifact_direct_to_task_plan": "deny",
+        "errors": []
+      },
+      "real_tool_without_approval_gate": {
+        "ok": false,
+        "supported_modes": [
+          "dry_run",
+          "fixture",
+          "real_tool_request",
+          "real_tool"
+        ],
+        "default_mode": "dry_run",
+        "current_mode": "real_tool",
+        "real_tool_requires_user_approval": true,
+        "real_tool_approved": false,
+        "dry_run_evidence_level": "low",
+        "dry_run_requires_real_tool_run": true,
+        "fixture_requires_real_tool_run": true,
+        "real_tool_request_executes_network": false,
+        "artifact_direct_to_task_plan": "deny",
+        "errors": [
+          "real_tool mode requires explicit user approval before execution"
+        ]
+      },
+      "modes": [
+        "dry_run",
+        "fixture",
+        "real_tool_request",
+        "real_tool"
+      ],
+      "network_executed": false
+    },
+    "red_team": {
+      "ok": true
+    }
+  }
+}

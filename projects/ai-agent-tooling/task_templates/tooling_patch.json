@@ -1,0 +1,20 @@
+{
+  "template_id": "tooling_patch",
+  "description": "本地 Agent 工具小补丁模板。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "tooling-{feature}-patch-001",
+      "title": "实现 {feature_name} 工具补丁",
+      "role": "tooling",
+      "executor": "patch_executor",
+      "allowed_file_patterns": [
+        "orchestrator/{feature}.py",
+        "tests/test_{feature}.py"
+      ],
+      "success_criteria": [
+        "补丁范围只包含 {feature_name} 相关文件",
+        "补充最小测试"
+      ]
+    }
+  ]
+}

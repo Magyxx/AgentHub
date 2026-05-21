@@ -1,0 +1,30 @@
+{
+  "request_id": "bytedance-comp-onboarding-001",
+  "project_id": "bytedance_comp",
+  "skill_count": 7,
+  "validation": {
+    "skill_governance_validate": "ok",
+    "unittest_discover": "93 tests OK"
+  },
+  "review_stage_candidates": {
+    "project_onboarding_shadow_gate": {
+      "enable": "ask",
+      "execute": "deny"
+    },
+    "task_plan_draft_reviewer": {
+      "enable": "ask",
+      "execute": "deny"
+    },
+    "karpathy-coding-discipline": {
+      "enable": "ask",
+      "execute": "deny"
+    }
+  },
+  "disabled_for_project": [
+    "skill_governance_packager",
+    "jiyuju_path_confirmation"
+  ],
+  "external_skill_installed": false,
+  "business_repo_modified": false,
+  "skill_enabled": false
+}

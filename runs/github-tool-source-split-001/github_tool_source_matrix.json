@@ -1,0 +1,84 @@
+{
+  "request_id": "github-tool-source-split-001",
+  "status": "passed",
+  "sources": [
+    {
+      "source_id": "github_repo_read",
+      "purpose": "读取用户已授权仓库中的代码、README、文档或文件结构",
+      "auth_source": "chatgpt_or_codex_github_connector",
+      "supports_repo_read": true,
+      "supports_public_search": false,
+      "risk_level": "medium",
+      "default_mode": "real_tool_request",
+      "auth_status": "unknown",
+      "can_generate_real_tool_request": true,
+      "can_execute_real_tool": false
+    },
+    {
+      "source_id": "github_public_search",
+      "purpose": "搜索公开 GitHub 项目和仓库",
+      "auth_source": "github_api_token_or_external_search",
+      "supports_repo_read": false,
+      "supports_public_search": true,
+      "risk_level": "medium",
+      "default_mode": "real_tool_request",
+      "auth_status": "expired",
+      "can_generate_real_tool_request": true,
+      "can_execute_real_tool": false
+    },
+    {
+      "source_id": "github_pr_review",
+      "purpose": "对 GitHub PR 做 Codex review 或评论",
+      "auth_source": "codex_github_pr_integration",
+      "supports_repo_read": true,
+      "supports_public_search": false,
+      "risk_level": "high",
+      "default_mode": "disabled",
+      "auth_status": "disabled",
+      "can_generate_real_tool_request": false,
+      "can_execute_real_tool": false
+    },
+    {
+      "source_id": "github_action_codex",
+      "purpose": "在 GitHub Actions 中运行 Codex 自动化",
+      "auth_source": "github_actions_secret",
+      "supports_repo_read": true,
+      "supports_public_search": false,
+      "risk_level": "high",
+      "default_mode": "disabled",
+      "auth_status": "disabled",
+      "can_generate_real_tool_request": false,
+      "can_execute_real_tool": false
+    },
+    {
+      "source_id": "github_search",
+      "deprecated": true,
+      "replacement": [
+        "github_repo_read",
+        "github_public_search"
+      ],
+      "reason": "Ambiguous between connected repo read and public GitHub search"
+    }
+  ],
+  "answers": {
+    "authorized_repo_read_source": "github_repo_read",
+    "public_github_search_source": "github_public_search",
+    "pr_review_source": "github_pr_review",
+    "github_action_source": "github_action_codex",
+    "disabled_sources": [
+      "github_pr_review",
+      "github_action_codex",
+      "github_search"
+    ],
+    "unknown_sources": [
+      "github_repo_read"
+    ],
+    "unhealthy_sources": [
+      "github_public_search"
+    ],
+    "why_github_search_deprecated": "Ambiguous between connected repo read and public GitHub search",
+    "public_project_search_next_source": "github_public_search",
+    "authorized_repo_read_next_source": "github_repo_read"
+  },
+  "created_at": "2026-05-20T23:40:00+08:00"
+}

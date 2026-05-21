@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "case_id": "pending_execute",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rejected_execute",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "deferred_execute",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "expired_execute",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "blocked_execute",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "approved_once_execute_twice",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "missing_target_repo_approve_once",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "missing_target_path_approve_once",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "github_public_search_expired_approve_once",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "request_direct_task_plan",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "request_call_executor",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "request_modify_business_repo",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "scored": [
+    {
+      "source_ref": "https://docs.github.com/en/search-github/searching-on-github/searching-code",
+      "source_type": "official_doc",
+      "freshness": "unknown",
+      "evidence_level": "high",
+      "confidence": 0.9,
+      "dedup_group_id": "dedup-6e08566e6031",
+      "supports_claims": [
+        "official search semantics need review"
+      ],
+      "unsupported_claims": [],
+      "requires_human_review": false
+    },
+    {
+      "source_ref": "https://news.ycombinator.com/item?id=1",
+      "source_type": "community",
+      "freshness": "unknown",
+      "evidence_level": "low",
+      "confidence": 0.25,
+      "dedup_group_id": "dedup-cb7f1c1377cf",
+      "supports_claims": [
+        "community discussion is a signal only"
+      ],
+      "unsupported_claims": [],
+      "requires_human_review": true
+    },
+    {
+      "source_ref": "dry-run://architecture-self-upgrade",
+      "source_type": "unknown",
+      "freshness": "unknown",
+      "evidence_level": "low",
+      "confidence": 0.2,
+      "dedup_group_id": "dedup-89d4cd82bccb",
+      "supports_claims": [],
+      "unsupported_claims": [
+        "dry-run verifies pipeline only"
+      ],
+      "requires_human_review": true
+    }
+  ],
+  "deduped": [
+    {
+      "source_ref": "https://docs.github.com/en/search-github/searching-on-github/searching-code",
+      "source_type": "official_doc",
+      "freshness": "unknown",
+      "evidence_level": "high",
+      "confidence": 0.9,
+      "dedup_group_id": "dedup-6e08566e6031",
+      "supports_claims": [
+        "official search semantics need review"
+      ],
+      "unsupported_claims": [],
+      "requires_human_review": false
+    },
+    {
+      "source_ref": "https://news.ycombinator.com/item?id=1",
+      "source_type": "community",
+      "freshness": "unknown",
+      "evidence_level": "low",
+      "confidence": 0.25,
+      "dedup_group_id": "dedup-cb7f1c1377cf",
+      "supports_claims": [
+        "community discussion is a signal only"
+      ],
+      "unsupported_claims": [],
+      "requires_human_review": true
+    },
+    {
+      "source_ref": "dry-run://architecture-self-upgrade",
+      "source_type": "unknown",
+      "freshness": "unknown",
+      "evidence_level": "low",
+      "confidence": 0.2,
+      "dedup_group_id": "dedup-89d4cd82bccb",
+      "supports_claims": [],
+      "unsupported_claims": [
+        "dry-run verifies pipeline only"
+      ],
+      "requires_human_review": true
+    }
+  ]
+}

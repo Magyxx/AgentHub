@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskSource",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "source_type", "can_create_executable", "requires_approval", "mode"],
+  "properties": {
+    "source": { "type": "string" },
+    "source_type": {
+      "type": "string",
+      "enum": ["user_request", "approved_task_plan", "approved_proposal", "daily_research", "workbench_action", "retry"]
+    },
+    "can_create_executable": { "type": "boolean" },
+    "requires_approval": { "type": "boolean" },
+    "mode": { "type": "string", "enum": ["dry_run", "executable"] }
+  }
+}

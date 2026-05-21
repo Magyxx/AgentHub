@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Adoption Record",
+  "type": "object",
+  "required": [
+    "candidate_id",
+    "source_artifact_id",
+    "title",
+    "current_status",
+    "why",
+    "used_in_modules",
+    "used_in_tasks",
+    "changed_files",
+    "test_evidence",
+    "release_snapshot_id",
+    "notes"
+  ],
+  "properties": {
+    "candidate_id": { "type": "string" },
+    "source_artifact_id": { "type": "string" },
+    "title": { "type": "string" },
+    "current_status": {
+      "enum": [
+        "candidate",
+        "accepted_to_backlog",
+        "pending_more_evidence",
+        "deferred",
+        "rejected",
+        "proposal_created",
+        "approved",
+        "implemented",
+        "tested",
+        "released"
+      ]
+    },
+    "why": { "type": "string" },
+    "used_in_modules": { "type": "array", "items": { "type": "string" } },
+    "used_in_tasks": { "type": "array", "items": { "type": "string" } },
+    "changed_files": { "type": "array", "items": { "type": "string" } },
+    "test_evidence": { "type": "array", "items": { "type": "string" } },
+    "release_snapshot_id": { "type": ["string", "null"] },
+    "notes": { "type": "string" }
+  }
+}

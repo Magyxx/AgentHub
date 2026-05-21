@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tool Source",
+  "type": "object",
+  "required": [
+    "source_id",
+    "source_type",
+    "risk_level",
+    "requires_permission",
+    "requires_network",
+    "supports_cache",
+    "supports_dedup",
+    "allowed_agents",
+    "default_mode",
+    "permission_action"
+  ],
+  "properties": {
+    "source_id": { "type": "string", "minLength": 1 },
+    "source_type": {
+      "type": "string",
+      "enum": ["external_tool", "manual", "dry_run", "fixture"]
+    },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "requires_permission": { "type": "boolean" },
+    "requires_network": { "type": "boolean" },
+    "supports_cache": { "type": "boolean" },
+    "supports_dedup": { "type": "boolean" },
+    "allowed_agents": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "default_mode": {
+      "type": "string",
+      "enum": ["dry_run", "fixture", "real_tool_request", "real_tool", "manual", "disabled"]
+    },
+    "permission_action": { "type": "string", "enum": ["allow", "ask", "deny"] },
+    "purpose": { "type": "string" },
+    "auth_source": { "type": "string" },
+    "supports_repo_read": { "type": "boolean" },
+    "supports_public_search": { "type": "boolean" },
+    "real_tool_requires_approval": { "type": "boolean" },
+    "deprecated": { "type": "boolean" },
+    "replacement": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reason": { "type": "string" }
+  },
+  "additionalProperties": false
+}

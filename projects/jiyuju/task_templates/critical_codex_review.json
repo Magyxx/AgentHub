@@ -1,0 +1,25 @@
+{
+  "template_id": "critical_codex_review",
+  "description": "关键节点审查任务，必须由 Codex 高级执行器处理。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "critical-{feature}-codex-review-001",
+      "title": "Codex 关键节点审查：{feature_name}",
+      "role": "principal-reviewer",
+      "executor": "approval_reviewer_executor",
+      "allowed_file_patterns": [
+        "runs/{request_id}/codex_critical_review.md"
+      ],
+      "inputs": {
+        "output_path": "runs/{request_id}/codex_critical_review.md",
+        "task_kind": "critical_codex_review"
+      },
+      "success_criteria": [
+        "审查 {feature_name} 是否触碰支付、生产环境、删除数据、merge 或数据库迁移",
+        "明确给出是否可以进入人工审批",
+        "不能自动批准 merge 或生产写入"
+      ],
+      "needs_approval": true
+    }
+  ]
+}

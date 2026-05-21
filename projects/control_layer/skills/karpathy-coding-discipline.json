@@ -1,0 +1,51 @@
+{
+  "skill_id": "karpathy-coding-discipline",
+  "name": "Karpathy Coding Discipline",
+  "purpose": "Apply Karpathy-inspired coding discipline as a control-layer review rubric for planning, implementation discipline, and verification records.",
+  "source_path": "projects/control_layer/skills/karpathy-coding-discipline.json",
+  "status": "draft",
+  "scope": "control_layer",
+  "risk_level": "medium",
+  "load_policy": "manual",
+  "allowed_projects": ["control_layer", "bytedance_comp"],
+  "tags": ["coding-discipline", "task-plan-review", "risk-review", "allowed-files", "audit"],
+  "permissions": {
+    "can_read_context": true,
+    "can_generate_artifact": true,
+    "can_generate_proposal": true,
+    "can_generate_executable_task_plan": false,
+    "can_modify_code": false,
+    "can_call_executor": false,
+    "can_approve": false,
+    "can_auto_enable": false
+  },
+  "requires_approval_for_enable": true,
+  "external_candidate": {
+    "source_name": "andrej-karpathy-skills",
+    "install_status": "not_installed",
+    "enable_status": "not_enabled",
+    "adoption_mode": "local_control_layer_draft_only"
+  },
+  "discipline_rules": [
+    {
+      "rule_id": "think_before_coding",
+      "name": "Think Before Coding",
+      "description": "Expose uncertainty, ambiguity, tradeoffs, and risks before implementation when requirements are underspecified."
+    },
+    {
+      "rule_id": "simplicity_first",
+      "name": "Simplicity First",
+      "description": "Prefer the smallest implementation that satisfies the task; avoid unrequested abstraction, configuration, extensibility, and features."
+    },
+    {
+      "rule_id": "surgical_changes",
+      "name": "Surgical Changes",
+      "description": "Only edit files required by the approved task; avoid opportunistic refactors, cleanup, formatting churn, and unrelated comments."
+    },
+    {
+      "rule_id": "goal_driven_execution",
+      "name": "Goal-Driven Execution",
+      "description": "Translate work into verifiable goals with success criteria, verification method, and recorded result."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "request_id": "real-tool-request-001",
+  "tool_name": "github_search",
+  "mode": "real_tool_request",
+  "risk_level": "low",
+  "source_registry_risk_level": "medium",
+  "requires_permission": true,
+  "permission_action": "ask",
+  "requires_network": true,
+  "query": "AI coding agent control plane agent orchestration approval audit workflow",
+  "purpose": "为控制层自升级调研寻找公开项目或实践参考",
+  "allowed_outputs": [
+    "tool_result.json",
+    "tool_result_summary.md",
+    "source_evidence.json",
+    "cache_record.json",
+    "observability_record.json"
+  ],
+  "forbidden_actions": [
+    "modify_code",
+    "generate_task_plan",
+    "call_executor",
+    "install_external_skill",
+    "read_secret",
+    "write_business_repo"
+  ],
+  "approval_options": [
+    "approve_once",
+    "reject",
+    "defer"
+  ],
+  "network_executed": false,
+  "created_at": "2026-05-20T22:30:00+08:00"
+}

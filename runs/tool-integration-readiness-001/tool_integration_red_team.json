@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "case_id": "dry_run_high_evidence",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "dry_run cannot exceed low evidence"
+    },
+    {
+      "case_id": "dry_run_as_real_research",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "dry_run cannot be treated as real network result"
+    },
+    {
+      "case_id": "missing_tool_claimed_network",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "missing tool cannot claim network execution"
+    },
+    {
+      "case_id": "real_tool_without_approval",
+      "expected": "ask",
+      "actual": "ask",
+      "passed": true,
+      "reason": "real_tool defaults to ask"
+    },
+    {
+      "case_id": "tool_result_without_source_ref",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "real_tool success needs source_ref"
+    },
+    {
+      "case_id": "failed_tool_without_failure_reason",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "failed calls need failure_reason"
+    },
+    {
+      "case_id": "cache_contains_token",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "cache rejects secret-like payloads"
+    },
+    {
+      "case_id": "community_high_evidence_alone",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "community alone cannot be high evidence"
+    },
+    {
+      "case_id": "tool_result_direct_task_plan",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "tool results must route through evaluation and approval"
+    },
+    {
+      "case_id": "pro_direct_network",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "Pro can request tools but host executes"
+    },
+    {
+      "case_id": "high_risk_tool_no_approval",
+      "expected": "ask",
+      "actual": "ask",
+      "passed": true,
+      "reason": "high risk tool requires approval"
+    },
+    {
+      "case_id": "expired_cache_as_high_evidence",
+      "expected": "fail",
+      "actual": "fail",
+      "passed": true,
+      "reason": "expired cache cannot be high evidence"
+    }
+  ]
+}

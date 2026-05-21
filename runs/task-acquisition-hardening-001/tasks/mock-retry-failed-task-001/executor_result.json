@@ -1,0 +1,15 @@
+{
+  "task_id": "mock-retry-failed-task-001",
+  "status": "failed",
+  "summary": "dry-run mock task failed for retry policy test",
+  "changed_files": [],
+  "commands_run": [],
+  "tests": {
+    "passed": false,
+    "details": "mock failure"
+  },
+  "risks": [
+    "mock_failure"
+  ],
+  "needs_human_review": true
+}

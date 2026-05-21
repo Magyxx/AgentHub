@@ -1,0 +1,65 @@
+{
+  "project_id": "zdh-academic-materials",
+  "project_name": "学术材料管理系统 zdh",
+  "project_type": "academic_materials_flask_sqlite",
+  "repo_path": "D:/code/zdh",
+  "base_branch": "main",
+  "default_executor": "codex_exec",
+  "high_executor": "codex_exec",
+  "approval_reviewer_executor": "codex_exec",
+  "patch_executor": "aider_patch",
+  "mid_executor": "deepseek_pro",
+  "mid_executor_1": "deepseek_pro_1",
+  "mid_executor_2": "deepseek_pro_2",
+  "mid_executor_3": "deepseek_pro_3",
+  "simple_executor": "deepseek_flash",
+  "script_executor": "script",
+  "low_cost_executor": "deepseek_flash",
+  "main_dirs": {
+    "app": "academic_management/",
+    "docs": "docs/",
+    "tools": "tools/",
+    "runtime": "runtime/",
+    "uploads": "uploads/",
+    "filled_documents": "filled_documents/"
+  },
+  "constraints_file": "projects/zdh-academic-materials/constraints.md",
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "academic_management/.env",
+    "academic_management/.env.*",
+    "academic_management/.venv/**",
+    "academic_management/instance/**",
+    "academic_management/generated_outputs/**",
+    "academic_management/runtime/**",
+    "runtime/**",
+    "uploads/**",
+    "filled_documents/**",
+    "*.pdf",
+    "*.docx",
+    "*.xlsx"
+  ],
+  "mcp_servers": [
+    "project_env",
+    "db_read"
+  ],
+  "risk_rules": {
+    "requires_approval_keywords": [
+      "删除",
+      "覆盖",
+      "迁移",
+      "数据库",
+      "真实材料",
+      "隐私",
+      "公网",
+      "部署",
+      "批量导出"
+    ],
+    "forbidden_product_keywords": [
+      "泄露隐私",
+      "覆盖原始材料",
+      "删除原始文件"
+    ]
+  }
+}

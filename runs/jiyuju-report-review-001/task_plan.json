@@ -1,0 +1,45 @@
+{
+  "request_id": "jiyuju-report-review-001",
+  "user_requirement": "生成举报商品审查草稿",
+  "repo_path": "D:\\code\\Muti-agent-Architecture",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "task_id": "low-review-report-001",
+      "title": "生成 举报商品 低风险审查草稿",
+      "role": "reviewer",
+      "executor": "deepseek_low",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-report-review-001/deepseek_review.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "生成举报商品审查草稿",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "user_requirement": "生成举报商品审查草稿",
+          "request_id": "jiyuju-report-review-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        },
+        "output_path": "runs/jiyuju-report-review-001/deepseek_review.md",
+        "task_kind": "low_level_review"
+      },
+      "success_criteria": [
+        "生成 举报商品 的低风险审查草稿",
+        "只做草稿和检查清单，不做最终审批",
+        "输出必须提醒需要人工复核"
+      ]
+    }
+  ]
+}

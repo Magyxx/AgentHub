@@ -1,0 +1,26 @@
+{
+  "task_id": "mock-user-request-001",
+  "title": "Dry-run task from user_request",
+  "role": "mock_worker",
+  "executor": "script",
+  "worktree": ".",
+  "allowed_files": [
+    "runs/task-acquisition-hardening-001/mock_output.md"
+  ],
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "*secret*",
+    "*token*",
+    "*credential*",
+    "*private*"
+  ],
+  "inputs": {
+    "task_envelope_id": "env-45cc7da5-459a-41ff-a694-a7109389dcbb",
+    "mode": "dry_run"
+  },
+  "success_criteria": [
+    "dry-run checkpoint and audit are written"
+  ],
+  "max_retries": 1
+}

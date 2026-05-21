@@ -1,0 +1,149 @@
+{
+  "review_id": "real-web-self-upgrade-candidate-review",
+  "source_run": "runs/real-web-self-upgrade-001",
+  "created_at": "2026-05-21T02:19:02.649903+00:00",
+  "decisions_provided": true,
+  "items": [
+    {
+      "decision_key": "agent_session_audit_standardization",
+      "candidate_id": "real-web-self-upgrade-001-candidate-001",
+      "backlog_id": "arch-backlog-20260521-001",
+      "title": "Agent session audit 标准化",
+      "summary": "统一 agent session、tool request、approval、artifact、evaluation、task envelope 的审计字段和回放线索。",
+      "source_refs": [
+        "https://www.autodevops.ai/",
+        "https://xians.ai/",
+        "https://www.firstops.dev/"
+      ],
+      "evidence_level": "medium",
+      "risk_level": "medium",
+      "expected_benefit": "直接增强 task_intake、task_dispatcher、audit、checkpoint 的证据链稳定性。",
+      "implementation_cost": "medium",
+      "coupling_risk": "medium",
+      "recommended_decision": "accept_to_backlog",
+      "recommendation_reason": "价值高、风险中等，可先从文档和 schema 开始，不直接改执行逻辑。",
+      "available_user_decisions": [
+        "accept_to_backlog",
+        "defer",
+        "needs_more_evidence",
+        "reject"
+      ],
+      "user_decision": "accept_to_backlog",
+      "decision_applied": true
+    },
+    {
+      "decision_key": "project_tool_allowlist_registry",
+      "candidate_id": "real-web-self-upgrade-001-candidate-002",
+      "backlog_id": "arch-backlog-20260521-002",
+      "title": "Project-level tool / MCP allowlist registry",
+      "summary": "为不同项目维护工具 / MCP allowlist，隔离 project_profile、permission_policy 和 tool_source_registry 的项目级使用边界。",
+      "source_refs": [
+        "https://www.governsai.com/",
+        "https://aberon.ai/",
+        "https://operatorboard.dev/"
+      ],
+      "evidence_level": "medium",
+      "risk_level": "high",
+      "expected_benefit": "提升多项目工具隔离能力，降低工具权限跨项目污染风险。",
+      "implementation_cost": "medium",
+      "coupling_risk": "high",
+      "recommended_decision": "accept_to_backlog",
+      "recommendation_reason": "与现有 profile、permission、tool registry 高度相关，但实现前必须拆小任务并审批。",
+      "available_user_decisions": [
+        "accept_to_backlog",
+        "defer",
+        "needs_more_evidence",
+        "reject"
+      ],
+      "user_decision": "accept_to_backlog",
+      "decision_applied": true
+    },
+    {
+      "decision_key": "agent_activity_workbench_card",
+      "candidate_id": "real-web-self-upgrade-001-candidate-003",
+      "backlog_id": "arch-backlog-20260521-003",
+      "title": "Agent activity workbench card",
+      "summary": "在工作台展示 agent activity、tool request、artifact、backlog 与审核状态。",
+      "source_refs": [
+        "https://operatorboard.dev/",
+        "https://xians.ai/",
+        "https://cordum.io/"
+      ],
+      "evidence_level": "medium",
+      "risk_level": "medium",
+      "expected_benefit": "提升用户可见性，减少控制层状态分散在多个 JSON/MD 文件中的摩擦。",
+      "implementation_cost": "medium",
+      "coupling_risk": "medium",
+      "recommended_decision": "defer",
+      "recommendation_reason": "有用但偏 UI / 可视化，优先级低于审计和工具 allowlist。",
+      "available_user_decisions": [
+        "accept_to_backlog",
+        "defer",
+        "needs_more_evidence",
+        "reject"
+      ],
+      "user_decision": "defer",
+      "decision_applied": true
+    },
+    {
+      "decision_key": "governance_policy_views",
+      "candidate_id": "real-web-self-upgrade-001-candidate-004",
+      "backlog_id": "arch-backlog-20260521-004",
+      "title": "Governance policy views",
+      "summary": "把 approval、permission、tool scope、denied action、auth health、Skill review-only 状态组织成可审核视图。",
+      "source_refs": [
+        "https://intellios.app/",
+        "https://www.governsai.com/",
+        "https://aberon.ai/"
+      ],
+      "evidence_level": "medium",
+      "risk_level": "medium",
+      "expected_benefit": "让治理策略更容易被用户审核和解释。",
+      "implementation_cost": "medium",
+      "coupling_risk": "medium",
+      "recommended_decision": "defer",
+      "recommendation_reason": "有价值，但会增加治理文档复杂度，可等 bytedance_comp 稳定后再做。",
+      "available_user_decisions": [
+        "accept_to_backlog",
+        "defer",
+        "needs_more_evidence",
+        "reject"
+      ],
+      "user_decision": "defer",
+      "decision_applied": true
+    },
+    {
+      "decision_key": "daily_research_source_evidence_quality_gate",
+      "candidate_id": "real-web-self-upgrade-001-candidate-005",
+      "backlog_id": "arch-backlog-20260521-005",
+      "title": "Daily research source evidence quality gate",
+      "summary": "强化 daily research 的 evidence_level、freshness、confidence、unsupported_claims 和 human review 闸门。",
+      "source_refs": [
+        "https://cordum.io/",
+        "https://www.occp.ai/",
+        "https://agentoven.dev/"
+      ],
+      "evidence_level": "medium",
+      "risk_level": "medium",
+      "expected_benefit": "防止真实联网结果污染 backlog，强化 RC-4 / RC-5 自升级闭环。",
+      "implementation_cost": "low",
+      "coupling_risk": "medium",
+      "recommended_decision": "accept_to_backlog",
+      "recommendation_reason": "与真实工具、自升级、artifact review 强相关，适合优先进入 backlog。",
+      "available_user_decisions": [
+        "accept_to_backlog",
+        "defer",
+        "needs_more_evidence",
+        "reject"
+      ],
+      "user_decision": "accept_to_backlog",
+      "decision_applied": true
+    }
+  ],
+  "forbidden_decisions": [
+    "implement_now",
+    "generate_task_plan_now",
+    "auto_apply",
+    "auto_merge"
+  ]
+}

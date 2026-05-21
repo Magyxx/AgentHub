@@ -1,0 +1,57 @@
+{
+  "template_id": "mid_level_analysis",
+  "description": "吉鱼局中坚分析任务池，使用 deepseek-v4-pro 多路执行器生成方案、风险和 QA 建议。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "mid-{feature}-product-analysis-001",
+      "title": "分析 {feature_name} 产品边界",
+      "role": "product-analyst",
+      "executor": "mid_executor_1",
+      "allowed_file_patterns": [
+        "runs/{request_id}/product_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "runs/{request_id}/product_analysis.md",
+        "task_kind": "mid_product_analysis"
+      },
+      "success_criteria": [
+        "分析 {feature_name} 的产品边界",
+        "列出需要 Codex 或人工审批的关键节点"
+      ]
+    },
+    {
+      "task_id_pattern": "mid-{feature}-technical-analysis-001",
+      "title": "分析 {feature_name} 技术拆分",
+      "role": "technical-analyst",
+      "executor": "mid_executor_2",
+      "allowed_file_patterns": [
+        "runs/{request_id}/technical_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "runs/{request_id}/technical_analysis.md",
+        "task_kind": "mid_technical_analysis"
+      },
+      "success_criteria": [
+        "分析 {feature_name} 的技术拆分",
+        "给出建议 task_plan 输入，不直接改代码"
+      ]
+    },
+    {
+      "task_id_pattern": "mid-{feature}-qa-analysis-001",
+      "title": "分析 {feature_name} QA 边界",
+      "role": "qa-analyst",
+      "executor": "mid_executor_3",
+      "allowed_file_patterns": [
+        "runs/{request_id}/qa_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "runs/{request_id}/qa_analysis.md",
+        "task_kind": "mid_qa_analysis"
+      },
+      "success_criteria": [
+        "列出 {feature_name} 的 QA 边界",
+        "标记必须由 Codex 或人工审批复核的风险点"
+      ]
+    }
+  ]
+}

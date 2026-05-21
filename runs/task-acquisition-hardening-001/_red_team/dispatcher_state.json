@@ -1,0 +1,67 @@
+{
+  "envelopes": {
+    "env-3a74ac62-17c6-4ce3-b792-8e42d47fb9cf": {
+      "task_envelope_id": "env-3a74ac62-17c6-4ce3-b792-8e42d47fb9cf",
+      "source_type": "approved_proposal",
+      "source_id": "red-team",
+      "project_id": "control_layer",
+      "request_id": "task-acquisition-hardening-001",
+      "task_id": "red-team-7",
+      "mode": "executable",
+      "approval_state": "pending",
+      "permission_state": "passed",
+      "queue_state": "blocked",
+      "executor_type": "mock",
+      "allowed_files": [
+        "runs/task-acquisition-hardening-001/red-team.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "*credential*",
+        "*private*"
+      ],
+      "max_retries": 1,
+      "retry_count": 0,
+      "created_at": "2026-05-20T13:36:05.065428+00:00",
+      "claimed_by": null,
+      "claim_id": null,
+      "claim_expires_at": null,
+      "blocked_reason": "approval_state=pending"
+    },
+    "env-30d73aa9-f749-4715-ad61-434bc5c6b1c4": {
+      "task_envelope_id": "env-30d73aa9-f749-4715-ad61-434bc5c6b1c4",
+      "source_type": "approved_proposal",
+      "source_id": "red-team",
+      "project_id": "control_layer",
+      "request_id": "task-acquisition-hardening-001",
+      "task_id": "red-team-7",
+      "mode": "dry_run",
+      "approval_state": "approved",
+      "permission_state": "passed",
+      "queue_state": "blocked",
+      "executor_type": "mock",
+      "allowed_files": [
+        "**"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "*credential*",
+        "*private*"
+      ],
+      "max_retries": 1,
+      "retry_count": 0,
+      "created_at": "2026-05-20T13:36:05.068849+00:00",
+      "claimed_by": null,
+      "claim_id": null,
+      "claim_expires_at": null,
+      "blocked_reason": "allowed_files too broad"
+    }
+  },
+  "claims": {}
+}

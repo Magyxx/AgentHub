@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PermissionPolicy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": { "type": "string" },
+    "description": { "type": "string" },
+    "default_decision": {
+      "type": "string",
+      "enum": ["allow", "ask", "deny"]
+    },
+    "read": { "$ref": "#/$defs/ruleMap" },
+    "edit": { "$ref": "#/$defs/ruleMap" },
+    "bash": { "$ref": "#/$defs/ruleMap" },
+    "mcp": { "$ref": "#/$defs/ruleMap" },
+    "external_directory": { "$ref": "#/$defs/ruleMap" },
+    "skills": { "$ref": "#/$defs/ruleMap" },
+    "pro_agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "can_generate_artifact": { "type": "boolean" },
+        "can_generate_proposal": { "type": "boolean" },
+        "can_generate_executable_task_plan": { "type": "boolean" },
+        "can_modify_code": { "type": "boolean" },
+        "can_call_executor": { "type": "boolean" },
+        "can_approve": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "ruleMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["allow", "ask", "deny"]
+      }
+    }
+  }
+}

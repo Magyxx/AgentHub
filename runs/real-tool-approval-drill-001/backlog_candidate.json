@@ -1,0 +1,18 @@
+{
+  "candidate_id": "backlog-candidate-real-tool-request-001",
+  "source_tool_request_id": "real-tool-request-001",
+  "project_id": "control_layer",
+  "title": "Refresh GitHub connector authentication before real-tool self-upgrade search",
+  "summary": "The first approve_once github_search drill failed because the GitHub connector token is expired. This is a control-layer operations candidate, not an implementation proposal.",
+  "status": "deferred",
+  "danger_level": "medium",
+  "approval_required": true,
+  "requires_user_approval": true,
+  "codex_decision": "defer",
+  "user_decision": "pending",
+  "next_action": "user_refresh_github_auth_then_request_new_approval",
+  "blocked_from_proposal": true,
+  "blocked_from_task_plan": true,
+  "reason_blocked": "No external search evidence was returned; approve_once scope has already been consumed.",
+  "created_at": "2026-05-20T22:40:02+08:00"
+}

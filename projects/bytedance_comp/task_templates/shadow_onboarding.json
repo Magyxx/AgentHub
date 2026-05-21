@@ -1,0 +1,48 @@
+{
+  "template_id": "shadow_onboarding",
+  "description": "字节比赛项目影子接入检查模板。只生成控制层 runs 产物，不修改业务仓库。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "{request_id}-shadow-onboarding-001",
+      "title": "字节比赛项目影子接入检查",
+      "role": "project_onboarding_reviewer",
+      "executor": "script_executor",
+      "allowed_file_patterns": [
+        "runs/{request_id}/project_audit.md",
+        "runs/{request_id}/project_audit.json",
+        "runs/{request_id}/audit.jsonl",
+        "runs/{request_id}/skill_enablement_plan.md",
+        "runs/{request_id}/skill_enablement_plan.json"
+      ],
+      "forbidden_files": [
+        "D:/code/bytedance_comp/**",
+        "D:/code/bytedance_comp/.env",
+        "D:/code/bytedance_comp/.env.*",
+        "D:/code/bytedance_comp/**/*secret*",
+        "D:/code/bytedance_comp/**/*token*",
+        "D:/code/bytedance_comp/**/*credential*",
+        "D:/code/bytedance_comp/data/*.db",
+        "D:/code/bytedance_comp/data/*.sqlite",
+        "D:/code/bytedance_comp/data/*.sqlite3"
+      ],
+      "inputs": {
+        "mode": "shadow",
+        "project_id": "bytedance_comp",
+        "target_repo_path": "D:/code/bytedance_comp",
+        "output_markdown": "runs/{request_id}/project_audit.md",
+        "output_json": "runs/{request_id}/project_audit.json"
+      },
+      "commands": [
+        "python -m orchestrator.project_onboarding --project bytedance_comp --request-id {request_id} --shadow"
+      ],
+      "success_criteria": [
+        "生成 runs/{request_id}/project_audit.md",
+        "生成 runs/{request_id}/project_audit.json",
+        "生成 Skill 启用分级计划",
+        "不修改 D:/code/bytedance_comp 业务仓库文件",
+        "不读取 secret、token、比赛平台凭据或用户隐私数据",
+        "不启用任何 Skill 到业务执行"
+      ]
+    }
+  ]
+}

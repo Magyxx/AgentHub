@@ -1,0 +1,45 @@
+{
+  "request_id": "connector-auth-health-001",
+  "tool_name": "github_search",
+  "health": {
+    "tool_name": "github_search",
+    "connector_id": "github",
+    "mode": "real_tool",
+    "status": "unhealthy",
+    "decision": "deny",
+    "reason": "last real_tool attempt failed due to connector authentication",
+    "can_execute_real_tool": false,
+    "requires_user_action": true,
+    "user_action": "Refresh or reconnect the GitHub connector, then request a new approve_once.",
+    "last_failure_code": "token_expired",
+    "last_failure_status": 401,
+    "evidence_path": "runs\\real-tool-approval-drill-001\\tool_result.json",
+    "checked_at": "2026-05-20T14:41:56.748385+00:00"
+  },
+  "real_tool_request_gate": {
+    "tool_name": "github_search",
+    "connector_id": "github",
+    "mode": "real_tool_request",
+    "status": "unhealthy",
+    "decision": "allow",
+    "reason": "non-executing mode does not require healthy auth",
+    "can_execute_real_tool": false,
+    "requires_user_action": false,
+    "user_action": "None",
+    "last_failure_code": "token_expired",
+    "last_failure_status": 401,
+    "evidence_path": "runs\\real-tool-approval-drill-001\\tool_result.json",
+    "checked_at": "2026-05-20T14:41:56.749568+00:00"
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "real_tool_allowed_now": false,
+  "real_tool_blocked_reason": "last real_tool attempt failed due to connector authentication",
+  "next_user_action": "Refresh or reconnect the GitHub connector, then request a new approve_once.",
+  "no_secret_read": true,
+  "no_network_executed": true,
+  "no_business_repo_modified": true,
+  "created_at": "2026-05-20T14:41:56.749568+00:00"
+}

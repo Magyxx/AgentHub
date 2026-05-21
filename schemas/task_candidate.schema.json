@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskCandidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_id",
+    "source_type",
+    "source_ref",
+    "project_id",
+    "title",
+    "summary",
+    "candidate_type",
+    "evidence_level",
+    "mode",
+    "requires_user_input",
+    "risk_level",
+    "suggested_next_action",
+    "blocked_from_execution",
+    "reason_blocked_from_execution",
+    "created_at"
+  ],
+  "properties": {
+    "candidate_id": { "type": "string" },
+    "source_type": {
+      "type": "string",
+      "enum": ["daily_research", "artifact", "backlog", "project_doc", "review_report", "manual_seed", "external_tool", "user_input"]
+    },
+    "source_ref": { "type": "string" },
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "candidate_type": {
+      "type": "string",
+      "enum": ["feature", "bugfix", "documentation", "research", "architecture_upgrade", "risk_fix", "test", "unknown"]
+    },
+    "evidence_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "mode": { "type": "string", "enum": ["dry_run", "fixture", "real_tool", "user_provided"] },
+    "requires_user_input": { "type": "boolean" },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "suggested_next_action": {
+      "type": "string",
+      "enum": ["review", "reject", "defer", "create_backlog", "ask_user"]
+    },
+    "blocked_from_execution": { "const": true },
+    "reason_blocked_from_execution": { "type": "string" },
+    "created_at": { "type": "string" }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "template_id": "shadow_onboarding",
+  "description": "吉鱼局项目影子接入检查模板。只生成控制层 runs 产物，不修改业务仓库。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "{request_id}-shadow-onboarding-001",
+      "title": "吉鱼局影子接入检查",
+      "role": "project_onboarding_reviewer",
+      "executor": "script_executor",
+      "allowed_file_patterns": [
+        "runs/{request_id}/project_audit.md",
+        "runs/{request_id}/project_audit.json",
+        "runs/{request_id}/audit.jsonl"
+      ],
+      "forbidden_files": [
+        "D:/code/road_to_boss/miniprogram/**",
+        "D:/code/road_to_boss/cloudfunctions/**",
+        "D:/code/road_to_boss/database/**",
+        "D:/code/road_to_boss/.env",
+        "D:/code/road_to_boss/.env.*",
+        "D:/code/road_to_boss/**/*secret*",
+        "D:/code/road_to_boss/**/*token*",
+        "D:/code/road_to_boss/project.private.config.json"
+      ],
+      "inputs": {
+        "mode": "shadow",
+        "project_id": "jiyuju",
+        "target_repo_path": "D:/code/road_to_boss",
+        "output_markdown": "runs/{request_id}/project_audit.md",
+        "output_json": "runs/{request_id}/project_audit.json"
+      },
+      "commands": [
+        "python -m orchestrator.project_onboarding --project jiyuju --request-id {request_id} --shadow"
+      ],
+      "success_criteria": [
+        "生成 runs/{request_id}/project_audit.md",
+        "生成 runs/{request_id}/project_audit.json",
+        "不修改业务仓库文件",
+        "报告覆盖 profile、constraints、permission、templates、allowed_files、forbidden_files、checkpoint、audit、approval、registry 切换点"
+      ]
+    }
+  ]
+}

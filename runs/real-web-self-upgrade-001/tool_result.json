@@ -1,0 +1,95 @@
+{
+  "request_id": "real-web-self-upgrade-001",
+  "tool_name": "web_search",
+  "mode": "real_tool",
+  "query": "AI coding agent control plane agent workflow orchestration approval audit checkpoint tool permission registry governance",
+  "retrieved_at": "2026-05-20T23:55:00+08:00",
+  "status": "success",
+  "result_count": 10,
+  "network_executed": true,
+  "results": [
+    {
+      "rank": 1,
+      "title": "Cordum | The Control Plane for Autonomous AI Agents",
+      "url": "https://cordum.io/",
+      "source_ref": "turn0search0",
+      "snippet_summary": "Product page for AI agent control-plane concepts, governance, approvals, security controls, audit trails, and tool-risk controls.",
+      "candidate_use": "Compare control-plane positioning and governance feature language."
+    },
+    {
+      "rank": 2,
+      "title": "Self-Hosted Control Plane for Production AI Agents | Aberon",
+      "url": "https://aberon.ai/",
+      "source_ref": "turn0search1",
+      "snippet_summary": "Describes on-prem AI agent governance, tool blocks, cost limits, PII redaction, approvals, and audit logs.",
+      "candidate_use": "Reference for self-hosted governance and audit boundary wording."
+    },
+    {
+      "rank": 3,
+      "title": "OperatorBoard — Human-governed control plane for AI agents",
+      "url": "https://operatorboard.dev/",
+      "source_ref": "turn0search2",
+      "snippet_summary": "Describes approvals, constraint enforcement, database governance, trust scoring, violation tracking, and audit trails.",
+      "candidate_use": "Reference for workbench cards, approvals, and violation reporting."
+    },
+    {
+      "rank": 4,
+      "title": "AgentOven — The Open-Source Enterprise Agent Control Plane",
+      "url": "https://agentoven.dev/",
+      "source_ref": "turn0search3",
+      "snippet_summary": "Presents registry, model routing, RAG pipelines, workflow orchestration, observability, A2A support, RBAC, and audit logs.",
+      "candidate_use": "Reference for registry and observability feature grouping."
+    },
+    {
+      "rank": 5,
+      "title": "AI Agent Control Plane | AutoDevOps",
+      "url": "https://www.autodevops.ai/",
+      "source_ref": "turn0search4",
+      "snippet_summary": "Describes capturing tool calls, model usage, approval decisions, policy, audit, and SDLC governance.",
+      "candidate_use": "Reference for agent activity capture and approval-decision logs."
+    },
+    {
+      "rank": 6,
+      "title": "OCCP — OpenCloud Control Plane | Agent Governance Platform",
+      "url": "https://www.occp.ai/",
+      "source_ref": "turn0search5",
+      "snippet_summary": "Positions an open-source agent control plane with a verified autonomy pipeline and policy-based control-plane examples.",
+      "candidate_use": "Reference for gate-based autonomy language."
+    },
+    {
+      "rank": 7,
+      "title": "Xians ACP — Open-source Agent Control Plane",
+      "url": "https://xians.ai/",
+      "source_ref": "turn0search6",
+      "snippet_summary": "Describes a server between web services and agents, activity logs, users, approvals, orchestration, queues, secrets, observability, and audit tracing.",
+      "candidate_use": "Reference for activity logs and runtime orchestration concepts."
+    },
+    {
+      "rank": 8,
+      "title": "Intellios — The Governed Control Plane for Enterprise AI Agents",
+      "url": "https://intellios.app/",
+      "source_ref": "turn0search7",
+      "snippet_summary": "Describes policy enforcement, automated audit trails, compliance, role-based approval workflows, and cryptographic sign-off.",
+      "candidate_use": "Reference for governance policy views and sign-off language."
+    },
+    {
+      "rank": 9,
+      "title": "GovernsAI | Enterprise AI Control Plane",
+      "url": "https://www.governsai.com/",
+      "source_ref": "turn0search8",
+      "snippet_summary": "Describes tool/network scopes, approval requirements, budget controls, prompts, tool calls, provider usage, and cost tracking.",
+      "candidate_use": "Reference for tool-scope policy and cost observability."
+    },
+    {
+      "rank": 10,
+      "title": "FirstOps | The control plane for AI agents at work",
+      "url": "https://www.firstops.dev/",
+      "source_ref": "turn0search9",
+      "snippet_summary": "Describes identity, access, audit across agent runtime, MCP servers, tool calls, LLM calls, skills, and subagents.",
+      "candidate_use": "Reference for cross-runtime activity ledger and MCP/tool visibility."
+    }
+  ],
+  "failure_reason": null,
+  "no_task_plan_generated": true,
+  "executor_called": false
+}

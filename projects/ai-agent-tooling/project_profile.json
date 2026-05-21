@@ -1,0 +1,34 @@
+{
+  "project_id": "ai-agent-tooling",
+  "project_name": "AI Agent Tooling",
+  "project_type": "local_agent_tooling",
+  "repo_path": ".",
+  "base_branch": "main",
+  "default_executor": "codex_exec",
+  "high_executor": "codex_exec",
+  "approval_reviewer_executor": "codex_exec",
+  "patch_executor": "aider_patch",
+  "mid_executor": "deepseek_pro",
+  "mid_executor_1": "deepseek_pro_1",
+  "mid_executor_2": "deepseek_pro_2",
+  "mid_executor_3": "deepseek_pro_3",
+  "simple_executor": "deepseek_flash",
+  "script_executor": "script",
+  "low_cost_executor": "deepseek_flash",
+  "constraints_file": "projects/ai-agent-tooling/constraints.md",
+  "forbidden_files": [
+    ".env",
+    ".env.*"
+  ],
+  "mcp_servers": [
+    "project_env"
+  ],
+  "risk_rules": {
+    "requires_approval_keywords": [
+      "删除",
+      "merge",
+      "生产环境"
+    ],
+    "forbidden_product_keywords": []
+  }
+}

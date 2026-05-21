@@ -1,0 +1,175 @@
+{
+  "request_id": "jiyuju-path-confirm-001",
+  "project_id": "jiyuju",
+  "mode": "read_only_path_confirmation",
+  "repo_path": "D:/code/road_to_boss",
+  "shadow_onboarding": {
+    "status": "passed",
+    "docs_warning_resolved": true,
+    "mvp_constraints_file_exists": true,
+    "high_risks": []
+  },
+  "secret_handling": {
+    "secret_files_content_read": false,
+    "secret_files_written": false,
+    "notes": "本轮未读取或写入 .env、.env.*、secret、token、openid 或 project.private.config.json 内容。"
+  },
+  "paths": [
+    {
+      "path": "cloudfunctions/",
+      "absolute_path": "D:/code/road_to_boss/cloudfunctions/",
+      "status": "exists",
+      "recommendation": "云函数根目录存在。"
+    },
+    {
+      "path": "cloudfunctions/items/",
+      "absolute_path": "D:/code/road_to_boss/cloudfunctions/items/",
+      "status": "missing",
+      "recommendation": "建议后续经用户确认后新建 items 云函数目录；当前不得自动创建。"
+    },
+    {
+      "path": "cloudfunctions/items/index.js",
+      "absolute_path": "D:/code/road_to_boss/cloudfunctions/items/index.js",
+      "status": "missing",
+      "recommendation": "建议作为 items 云函数主入口候选路径；当前任务保持 draft_blocked。"
+    },
+    {
+      "path": "cloudfunctions/items/package.json",
+      "absolute_path": "D:/code/road_to_boss/cloudfunctions/items/package.json",
+      "status": "missing",
+      "recommendation": "建议作为 items 云函数依赖声明候选路径；当前任务保持 draft_blocked。"
+    },
+    {
+      "path": "miniprogram/",
+      "absolute_path": "D:/code/road_to_boss/miniprogram/",
+      "status": "exists",
+      "recommendation": "小程序根目录存在。"
+    },
+    {
+      "path": "miniprogram/app.json",
+      "absolute_path": "D:/code/road_to_boss/miniprogram/app.json",
+      "status": "exists",
+      "recommendation": "小程序使用 app.json 管理页面路由；后续必须由独立路由任务修改，避免多个页面任务冲突。"
+    },
+    {
+      "path": "miniprogram/pages/",
+      "absolute_path": "D:/code/road_to_boss/miniprogram/pages/",
+      "status": "exists",
+      "recommendation": "页面根目录存在。"
+    },
+    {
+      "path": "miniprogram/pages/index/",
+      "absolute_path": "D:/code/road_to_boss/miniprogram/pages/index/",
+      "status": "missing",
+      "recommendation": "原草案路径不存在。当前首页实际为 miniprogram/pages/home/，但该页面含回收流程痕迹，不能直接复用。"
+    },
+    {
+      "path": "miniprogram/pages/publish/",
+      "absolute_path": "D:/code/road_to_boss/miniprogram/pages/publish/",
+      "status": "missing",
+      "recommendation": "原草案路径不存在。当前类似发布页为 miniprogram/pages/submit/，但该页面含回收提交逻辑，不能直接复用。"
+    },
+    {
+      "path": "miniprogram/pages/item-detail/",
+      "absolute_path": "D:/code/road_to_boss/miniprogram/pages/item-detail/",
+      "status": "missing",
+      "recommendation": "原草案路径不存在。当前类似详情页为 miniprogram/pages/detail/，但该页面含报价、验货、付款流程，不能直接复用。"
+    },
+    {
+      "path": "database/",
+      "absolute_path": "D:/code/road_to_boss/database/",
+      "status": "exists",
+      "recommendation": "数据库文档目录存在，但现有文档明显服务回收流程。"
+    },
+    {
+      "path": "database/items.schema.json",
+      "absolute_path": "D:/code/road_to_boss/database/items.schema.json",
+      "status": "missing",
+      "recommendation": "建议作为闲置信息 items schema 的候选路径；下一轮可优先单独审批创建。"
+    },
+    {
+      "path": "database/README.md",
+      "absolute_path": "D:/code/road_to_boss/database/README.md",
+      "status": "missing",
+      "recommendation": "建议作为 database 总说明候选路径；下一轮可与 items.schema.json 同任务创建。"
+    }
+  ],
+  "existing_structure": {
+    "cloudfunctions_children": [
+      "adminCompleteRequest",
+      "adminInspectRequest",
+      "adminListRecycleRequests",
+      "adminMarkPaid",
+      "adminMarkPickedUp",
+      "adminQuoteRequest",
+      "adminRejectRequest",
+      "adminSchedulePickup",
+      "adminUpdateInventory",
+      "cancelRecycleRequest",
+      "createRecycleRequest",
+      "getAdminStats",
+      "getMyRecycleRequests",
+      "getRecycleRequestDetail",
+      "login",
+      "respondFinalPrice",
+      "respondQuote",
+      "_shared",
+      "package.json"
+    ],
+    "miniprogram_pages": [
+      "admin",
+      "detail",
+      "home",
+      "my",
+      "profile",
+      "rules",
+      "submit"
+    ],
+    "database_files": [
+      "init_collections.md",
+      "security_rules.md",
+      "seed_data.md",
+      "storage.md"
+    ],
+    "app_json_pages": [
+      "pages/home/index",
+      "pages/submit/index",
+      "pages/my/index",
+      "pages/detail/index",
+      "pages/rules/index",
+      "pages/profile/index",
+      "pages/admin/index/index",
+      "pages/admin/requests/index",
+      "pages/admin/request-detail/index",
+      "pages/admin/inventory/index"
+    ]
+  },
+  "legacy_recycle_traces": {
+    "found": true,
+    "summary": "发现大量回收、报价、取件、验货、入库、付款、库存相关页面、云函数和数据库文档。",
+    "examples": [
+      "cloudfunctions/createRecycleRequest",
+      "cloudfunctions/_shared/recycleService.js",
+      "cloudfunctions/adminQuoteRequest",
+      "cloudfunctions/adminInspectRequest",
+      "cloudfunctions/adminUpdateInventory",
+      "miniprogram/pages/home",
+      "miniprogram/pages/submit",
+      "miniprogram/pages/detail",
+      "miniprogram/pages/admin/inventory",
+      "database/init_collections.md",
+      "database/security_rules.md",
+      "database/storage.md"
+    ],
+    "decision": "旧回收流程只能作为隔离对象记录，不能直接复用到前卫南区闲置信息撮合 MVP。"
+  },
+  "next_recommended_action": "B. 只执行 database-items-schema-doc-001",
+  "blocked_actions": [
+    "完整 MVP 执行",
+    "直接修改云函数",
+    "直接修改小程序页面",
+    "直接修改 miniprogram/app.json",
+    "真实数据库写入或迁移",
+    "merge"
+  ]
+}

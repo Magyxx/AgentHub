@@ -1,0 +1,40 @@
+{
+  "template_id": "quality_regression",
+  "description": "学术材料管理系统质量回归任务模板。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "zdh-{scope}-compile-check-001",
+      "title": "编译检查 zdh {scope_name} 核心 Python 模块",
+      "role": "qa",
+      "executor": "script_executor",
+      "allowed_file_patterns": [],
+      "commands": [
+        "python -m compileall academic_management"
+      ],
+      "success_criteria": [
+        "核心 Python 模块可以通过 compileall",
+        "不修改任何业务文件"
+      ]
+    },
+    {
+      "task_id_pattern": "zdh-{scope}-excel-regression-001",
+      "title": "运行 zdh {scope_name} Excel 关键格回归",
+      "role": "qa",
+      "executor": "script_executor",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/excel_regression_report.json"
+      ],
+      "dependencies": [
+        "zdh-{scope}-compile-check-001"
+      ],
+      "commands": [
+        "python tools/run_sunxutao_excel_regression.py"
+      ],
+      "success_criteria": [
+        "运行关键格回归脚本",
+        "输出关键格匹配、脏模式和缺失格检查结果",
+        "不覆盖 finish.xlsx、need.docx、领军材料.docx 等标准对照文件"
+      ]
+    }
+  ]
+}

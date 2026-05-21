@@ -1,0 +1,24 @@
+{
+  "template_id": "low_level_review",
+  "description": "吉鱼局低级审查/文档草稿任务，默认使用 DeepSeek 低成本执行器。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "low-review-{feature}-001",
+      "title": "生成 {feature_name} 低风险审查草稿",
+      "role": "reviewer",
+      "executor": "simple_executor",
+      "allowed_file_patterns": [
+        "runs/{request_id}/deepseek_review.md"
+      ],
+      "inputs": {
+        "output_path": "runs/{request_id}/deepseek_review.md",
+        "task_kind": "low_level_review"
+      },
+      "success_criteria": [
+        "生成 {feature_name} 的低风险审查草稿",
+        "只做草稿和检查清单，不做最终审批",
+        "输出必须提醒需要人工复核"
+      ]
+    }
+  ]
+}

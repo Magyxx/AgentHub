@@ -1,0 +1,37 @@
+{
+  "request_id": "real-web-self-upgrade-001",
+  "source_id": "web_search",
+  "mode": "real_tool",
+  "approval_decision": "approve_once",
+  "risk_level": "low",
+  "requires_permission": true,
+  "approved_by_user": true,
+  "purpose": "为控制层自升级调研寻找公开架构实践与参考项目",
+  "query": "AI coding agent control plane agent workflow orchestration approval audit checkpoint tool permission registry governance",
+  "max_results": 10,
+  "allowed_outputs": [
+    "tool_result.json",
+    "tool_result_summary.md",
+    "source_evidence.json",
+    "cache_record.json",
+    "observability_record.json",
+    "research_artifact.json",
+    "research_artifact.md",
+    "codex_evaluation.json",
+    "backlog_candidate.json"
+  ],
+  "forbidden_actions": [
+    "modify_code",
+    "clone_repo",
+    "install_dependencies",
+    "run_remote_code",
+    "generate_executable_task_plan",
+    "call_executor",
+    "read_secret",
+    "write_business_repo",
+    "auto_enable_skill",
+    "auto_enable_tool",
+    "auto_enable_executor"
+  ],
+  "created_at": "2026-05-20T23:55:00+08:00"
+}

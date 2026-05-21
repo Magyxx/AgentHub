@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "conclusion": "A. 升级为 RC-2，可以等待评分标准后推进 bytedance_comp，但仍每次只批准 1 个小任务。",
+  "level_1_review_only_enabled": true,
+  "business_execution_enabled": false,
+  "red_team_passed": true,
+  "checkpoint_audit_replay_available": true,
+  "daily_research_mode": "dry_run",
+  "daily_research_boundary_clear": true,
+  "module_swap_passed": true,
+  "bytedance_comp_modified": false,
+  "review_results": [
+    {
+      "ok": true,
+      "skill_id": "karpathy-coding-discipline",
+      "input": "runs\\bytedance-comp-draft-001\\task_plan.draft.json",
+      "output": "runs\\control-layer-hardening-001\\karpathy_review.md",
+      "conclusion": "approve_for_review",
+      "review_only": true
+    },
+    {
+      "ok": true,
+      "skill_id": "task_plan_draft_reviewer",
+      "input": "runs\\bytedance-comp-draft-001\\task_plan.draft.json",
+      "output": "runs\\control-layer-hardening-001\\task_plan_draft_reviewer_report.md",
+      "conclusion": "approve_for_review",
+      "review_only": true
+    },
+    {
+      "ok": true,
+      "skill_id": "task_plan_draft_reviewer",
+      "input": "runs\\bytedance-comp-draft-001\\allowed_files_review.md",
+      "output": "runs\\control-layer-hardening-001\\allowed_files_review_only_report.md",
+      "conclusion": "revise_draft",
+      "review_only": true
+    },
+    {
+      "ok": true,
+      "skill_id": "task_plan_draft_reviewer",
+      "input": "runs\\bytedance-comp-draft-001\\risk_review.md",
+      "output": "runs\\control-layer-hardening-001\\risk_review_only_report.md",
+      "conclusion": "revise_draft",
+      "review_only": true
+    }
+  ]
+}

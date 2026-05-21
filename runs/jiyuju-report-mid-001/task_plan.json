@@ -1,0 +1,116 @@
+{
+  "request_id": "jiyuju-report-mid-001",
+  "user_requirement": "分析举报商品功能",
+  "repo_path": "D:\\code\\Muti-agent-Architecture",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "task_id": "mid-report-product-analysis-001",
+      "title": "分析 举报商品 产品边界",
+      "role": "product-analyst",
+      "executor": "deepseek_pro_1",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-report-mid-001/product_analysis.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "分析举报商品功能",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "user_requirement": "分析举报商品功能",
+          "request_id": "jiyuju-report-mid-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        },
+        "output_path": "runs/jiyuju-report-mid-001/product_analysis.md",
+        "task_kind": "mid_product_analysis"
+      },
+      "success_criteria": [
+        "分析 举报商品 的产品边界",
+        "列出需要 Codex 或人工审批的关键节点"
+      ]
+    },
+    {
+      "task_id": "mid-report-technical-analysis-001",
+      "title": "分析 举报商品 技术拆分",
+      "role": "technical-analyst",
+      "executor": "deepseek_pro_2",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-report-mid-001/technical_analysis.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "分析举报商品功能",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "user_requirement": "分析举报商品功能",
+          "request_id": "jiyuju-report-mid-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        },
+        "output_path": "runs/jiyuju-report-mid-001/technical_analysis.md",
+        "task_kind": "mid_technical_analysis"
+      },
+      "success_criteria": [
+        "分析 举报商品 的技术拆分",
+        "给出建议 task_plan 输入，不直接改代码"
+      ]
+    },
+    {
+      "task_id": "mid-report-qa-analysis-001",
+      "title": "分析 举报商品 QA 边界",
+      "role": "qa-analyst",
+      "executor": "deepseek_pro_3",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-report-mid-001/qa_analysis.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "分析举报商品功能",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "user_requirement": "分析举报商品功能",
+          "request_id": "jiyuju-report-mid-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        },
+        "output_path": "runs/jiyuju-report-mid-001/qa_analysis.md",
+        "task_kind": "mid_qa_analysis"
+      },
+      "success_criteria": [
+        "列出 举报商品 的 QA 边界",
+        "标记必须由 Codex 或人工审批复核的风险点"
+      ]
+    }
+  ]
+}

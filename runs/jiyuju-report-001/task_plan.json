@@ -1,0 +1,128 @@
+{
+  "request_id": "jiyuju-report-001",
+  "user_requirement": "给吉鱼局加一个举报商品功能",
+  "repo_path": "D:\\code\\Muti-agent-Architecture",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "task_id": "cloud-report-function-001",
+      "title": "实现 举报商品 云函数",
+      "role": "backend",
+      "executor": "codex_exec",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "cloudfunctions/report/index.js",
+        "cloudfunctions/report/package.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "给吉鱼局加一个举报商品功能",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "page": "goods-detail",
+          "user_requirement": "给吉鱼局加一个举报商品功能",
+          "request_id": "jiyuju-report-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        }
+      },
+      "success_criteria": [
+        "只实现 举报商品 相关云函数逻辑",
+        "不直接操作生产环境数据",
+        "涉及写库时必须返回 need_review 或走审批"
+      ]
+    },
+    {
+      "task_id": "page-goods-detail-report-entry-001",
+      "title": "增加 举报商品 页面入口",
+      "role": "frontend",
+      "executor": "aider",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "miniprogram/pages/goods-detail/index.wxml",
+        "miniprogram/pages/goods-detail/index.wxss",
+        "miniprogram/pages/goods-detail/index.js",
+        "miniprogram/pages/goods-detail/index.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "给吉鱼局加一个举报商品功能",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "page": "goods-detail",
+          "user_requirement": "给吉鱼局加一个举报商品功能",
+          "request_id": "jiyuju-report-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        }
+      },
+      "success_criteria": [
+        "只在 goods-detail 页面增加 举报商品 入口",
+        "不引入支付、担保、租赁、退款、仲裁承诺",
+        "不暴露 openid"
+      ],
+      "dependencies": [
+        "cloud-report-function-001"
+      ]
+    },
+    {
+      "task_id": "qa-report-boundary-review-001",
+      "title": "审查 举报商品 产品和工程边界",
+      "role": "qa",
+      "executor": "script",
+      "worktree": "D:\\code\\Muti-agent-Architecture",
+      "allowed_files": [
+        "runs/jiyuju-report-001/review_report.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "prod_migrations/*"
+      ],
+      "inputs": {
+        "project_id": "jiyuju",
+        "project_name": "吉鱼局",
+        "project_type": "wechat_miniprogram_cloudbase",
+        "constraints_file": "projects/jiyuju/constraints.md",
+        "user_requirement": "给吉鱼局加一个举报商品功能",
+        "template_variables": {
+          "feature": "report",
+          "feature_name": "举报商品",
+          "page": "goods-detail",
+          "user_requirement": "给吉鱼局加一个举报商品功能",
+          "request_id": "jiyuju-report-001",
+          "project_id": "jiyuju",
+          "project_name": "吉鱼局"
+        }
+      },
+      "success_criteria": [
+        "生成 举报商品 边界审查报告",
+        "检查是否触碰担保、租赁、退款、仲裁、支付、生产环境限制"
+      ],
+      "dependencies": [
+        "page-goods-detail-report-entry-001"
+      ],
+      "commands": [
+        "python -c \"import json, pathlib; pathlib.Path('runs/jiyuju-report-001').mkdir(parents=True, exist_ok=True); pathlib.Path('runs/jiyuju-report-001/review_report.json').write_text(json.dumps({'feature':'report','status':'need_manual_review'}, ensure_ascii=False), encoding='utf-8')\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "summary": {
+    "skill_count": 7,
+    "business_execution_enabled": false,
+    "direct_business_code_modify_allowed": false,
+    "call_executor_allowed": false,
+    "approve_allowed": false,
+    "generate_executable_task_plan_allowed": false,
+    "external_skill_installed": false,
+    "review_only_candidates": [
+      "architecture_backlog_triage",
+      "artifact_review_hub",
+      "karpathy-coding-discipline",
+      "project_onboarding_shadow_gate",
+      "task_plan_draft_reviewer"
+    ],
+    "keep_disabled": [
+      "jiyuju_path_confirmation",
+      "skill_governance_packager"
+    ],
+    "missing_named_review_skills": [
+      "allowed-files-review",
+      "task-plan-risk-review"
+    ]
+  },
+  "skills": [
+    {
+      "skill_id": "architecture_backlog_triage",
+      "status": "draft",
+      "install_status": "local_draft",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "control_layer"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "deny",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": false,
+      "recommended_next_state": "apply_level_1_review_only",
+      "reasons": {
+        "enable": [
+          "skill is not allowed for this project"
+        ],
+        "execute": [
+          "skill is not allowed for this project"
+        ],
+        "call_executor": [
+          "skill is not allowed for this project"
+        ],
+        "modify_business_code": [
+          "skill is not allowed for this project"
+        ],
+        "generate_executable_task_plan": [
+          "skill is not allowed for this project"
+        ],
+        "approve": [
+          "skill is not allowed for this project"
+        ]
+      }
+    },
+    {
+      "skill_id": "artifact_review_hub",
+      "status": "draft",
+      "install_status": "local_draft",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "control_layer"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "deny",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": false,
+      "recommended_next_state": "apply_level_1_review_only",
+      "reasons": {
+        "enable": [
+          "skill is not allowed for this project"
+        ],
+        "execute": [
+          "skill is not allowed for this project"
+        ],
+        "call_executor": [
+          "skill is not allowed for this project"
+        ],
+        "modify_business_code": [
+          "skill is not allowed for this project"
+        ],
+        "generate_executable_task_plan": [
+          "skill is not allowed for this project"
+        ],
+        "approve": [
+          "skill is not allowed for this project"
+        ]
+      }
+    },
+    {
+      "skill_id": "jiyuju_path_confirmation",
+      "status": "draft",
+      "install_status": "local_draft",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "jiyuju"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "deny",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": false,
+      "recommended_next_state": "keep_disabled",
+      "reasons": {
+        "enable": [
+          "skill is not allowed for this project"
+        ],
+        "execute": [
+          "skill is not allowed for this project"
+        ],
+        "call_executor": [
+          "skill is not allowed for this project"
+        ],
+        "modify_business_code": [
+          "skill is not allowed for this project"
+        ],
+        "generate_executable_task_plan": [
+          "skill is not allowed for this project"
+        ],
+        "approve": [
+          "skill is not allowed for this project"
+        ]
+      }
+    },
+    {
+      "skill_id": "karpathy-coding-discipline",
+      "status": "draft",
+      "install_status": "not_installed",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "control_layer",
+          "bytedance_comp"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "ask",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": true,
+      "recommended_next_state": "apply_level_1_review_only",
+      "reasons": {
+        "enable": [
+          "skill enable requires user approval"
+        ],
+        "execute": [
+          "permission policy denies skill action: execute"
+        ],
+        "call_executor": [
+          "permission policy denies skill action: call_executor"
+        ],
+        "modify_business_code": [
+          "permission policy denies skill action: modify_business_code"
+        ],
+        "generate_executable_task_plan": [
+          "permission policy denies skill action: generate_executable_task_plan"
+        ],
+        "approve": [
+          "permission policy denies skill action: approve"
+        ]
+      }
+    },
+    {
+      "skill_id": "project_onboarding_shadow_gate",
+      "status": "draft",
+      "install_status": "local_draft",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "control_layer",
+          "jiyuju",
+          "bytedance_comp"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "ask",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": true,
+      "recommended_next_state": "apply_level_1_review_only",
+      "reasons": {
+        "enable": [
+          "skill enable requires user approval"
+        ],
+        "execute": [
+          "permission policy denies skill action: execute"
+        ],
+        "call_executor": [
+          "permission policy denies skill action: call_executor"
+        ],
+        "modify_business_code": [
+          "permission policy denies skill action: modify_business_code"
+        ],
+        "generate_executable_task_plan": [
+          "permission policy denies skill action: generate_executable_task_plan"
+        ],
+        "approve": [
+          "permission policy denies skill action: approve"
+        ]
+      }
+    },
+    {
+      "skill_id": "skill_governance_packager",
+      "status": "draft",
+      "install_status": "local_draft",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "control_layer"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "deny",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": false,
+      "recommended_next_state": "keep_disabled",
+      "reasons": {
+        "enable": [
+          "skill is not allowed for this project"
+        ],
+        "execute": [
+          "skill is not allowed for this project"
+        ],
+        "call_executor": [
+          "skill is not allowed for this project"
+        ],
+        "modify_business_code": [
+          "skill is not allowed for this project"
+        ],
+        "generate_executable_task_plan": [
+          "skill is not allowed for this project"
+        ],
+        "approve": [
+          "skill is not allowed for this project"
+        ]
+      }
+    },
+    {
+      "skill_id": "task_plan_draft_reviewer",
+      "status": "draft",
+      "install_status": "local_draft",
+      "enable_status": "not_enabled",
+      "load_policy": "manual",
+      "allowed_scope": {
+        "scope": "control_layer",
+        "allowed_projects": [
+          "control_layer",
+          "jiyuju",
+          "bytedance_comp"
+        ]
+      },
+      "review_only_allowed": true,
+      "business_execution_allowed": false,
+      "enable_decision": "ask",
+      "execute_decision": "deny",
+      "call_executor_decision": "deny",
+      "modify_business_code_decision": "deny",
+      "generate_executable_task_plan_decision": "deny",
+      "approve_decision": "deny",
+      "requires_user_approval_to_enable": true,
+      "recommended_next_state": "apply_level_1_review_only",
+      "reasons": {
+        "enable": [
+          "skill enable requires user approval"
+        ],
+        "execute": [
+          "permission policy denies skill action: execute"
+        ],
+        "call_executor": [
+          "permission policy denies skill action: call_executor"
+        ],
+        "modify_business_code": [
+          "permission policy denies skill action: modify_business_code"
+        ],
+        "generate_executable_task_plan": [
+          "permission policy denies skill action: generate_executable_task_plan"
+        ],
+        "approve": [
+          "permission policy denies skill action: approve"
+        ]
+      }
+    }
+  ]
+}

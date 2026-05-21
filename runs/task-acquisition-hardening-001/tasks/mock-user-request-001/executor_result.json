@@ -1,0 +1,13 @@
+{
+  "task_id": "mock-user-request-001",
+  "status": "success",
+  "summary": "dry-run mock task completed; no business files changed",
+  "changed_files": [],
+  "commands_run": [],
+  "tests": {
+    "passed": true,
+    "details": "mock dispatcher"
+  },
+  "risks": [],
+  "needs_human_review": false
+}

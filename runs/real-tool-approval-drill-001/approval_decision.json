@@ -1,0 +1,27 @@
+{
+  "request_id": "real-tool-request-001",
+  "tool_name": "github_search",
+  "decision": "approve_once",
+  "decided_by": "user",
+  "approved_scope": {
+    "single_tool": "github_search",
+    "single_execution": true,
+    "purpose": "控制层自升级调研",
+    "forbidden_actions": [
+      "modify_code",
+      "clone_repository",
+      "install_dependencies",
+      "run_remote_script",
+      "generate_executable_task_plan",
+      "call_executor",
+      "auto_create_proposal",
+      "enable_tool_or_skill_or_executor"
+    ]
+  },
+  "network_attempted": true,
+  "network_executed": false,
+  "reason": "User approved one github_search attempt. The GitHub connector returned token_expired before producing results.",
+  "result_status": "failed",
+  "failure_reason": "GitHub connector authentication token expired: 401 token_expired",
+  "decided_at": "2026-05-20T22:40:00+08:00"
+}

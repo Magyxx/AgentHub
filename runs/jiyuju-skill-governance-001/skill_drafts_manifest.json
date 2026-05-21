@@ -1,0 +1,73 @@
+{
+  "request_id": "jiyuju-skill-governance-001",
+  "status": "draft_only",
+  "enabled_skills_for_jiyuju": [],
+  "skills": [
+    {
+      "skill_id": "architecture_backlog_triage",
+      "status": "draft",
+      "risk_level": "medium",
+      "allowed_projects": ["control_layer"],
+      "can_generate_executable_task_plan": false,
+      "can_modify_code": false,
+      "can_call_executor": false,
+      "can_approve": false,
+      "can_auto_enable": false
+    },
+    {
+      "skill_id": "artifact_review_hub",
+      "status": "draft",
+      "risk_level": "medium",
+      "allowed_projects": ["control_layer"],
+      "can_generate_executable_task_plan": false,
+      "can_modify_code": false,
+      "can_call_executor": false,
+      "can_approve": false,
+      "can_auto_enable": false
+    },
+    {
+      "skill_id": "jiyuju_path_confirmation",
+      "status": "draft",
+      "risk_level": "low",
+      "allowed_projects": ["jiyuju"],
+      "can_generate_executable_task_plan": false,
+      "can_modify_code": false,
+      "can_call_executor": false,
+      "can_approve": false,
+      "can_auto_enable": false
+    },
+    {
+      "skill_id": "project_onboarding_shadow_gate",
+      "status": "draft",
+      "risk_level": "medium",
+      "allowed_projects": ["control_layer", "jiyuju"],
+      "can_generate_executable_task_plan": false,
+      "can_modify_code": false,
+      "can_call_executor": false,
+      "can_approve": false,
+      "can_auto_enable": false
+    },
+    {
+      "skill_id": "skill_governance_packager",
+      "status": "draft",
+      "risk_level": "high",
+      "allowed_projects": ["control_layer"],
+      "can_generate_executable_task_plan": false,
+      "can_modify_code": false,
+      "can_call_executor": false,
+      "can_approve": false,
+      "can_auto_enable": false
+    },
+    {
+      "skill_id": "task_plan_draft_reviewer",
+      "status": "draft",
+      "risk_level": "medium",
+      "allowed_projects": ["control_layer", "jiyuju"],
+      "can_generate_executable_task_plan": false,
+      "can_modify_code": false,
+      "can_call_executor": false,
+      "can_approve": false,
+      "can_auto_enable": false
+    }
+  ]
+}

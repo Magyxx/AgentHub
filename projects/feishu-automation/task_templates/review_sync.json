@@ -1,0 +1,39 @@
+{
+  "template_id": "review_sync",
+  "description": "飞书核对表同步任务模板。",
+  "default_tasks": [
+    {
+      "task_id_pattern": "parser-{source}-001",
+      "title": "解析 {source_name} 来源数据",
+      "role": "parser",
+      "executor": "default_executor",
+      "allowed_file_patterns": [
+        "mcp_servers/parser/{source}.py",
+        "tests/test_{source}_parser.py"
+      ],
+      "success_criteria": [
+        "解析结果保留来源渠道、原始单号、解析 JSON 和原始文本",
+        "必填字段为空时返回 need_review"
+      ]
+    },
+    {
+      "task_id_pattern": "feishu-review-sync-{source}-001",
+      "title": "同步 {source_name} 到飞书核对表",
+      "role": "feishu",
+      "executor": "script_executor",
+      "allowed_file_patterns": [
+        "runs/{request_id}/feishu_review_sync.json"
+      ],
+      "dependencies": [
+        "parser-{source}-001"
+      ],
+      "commands": [
+        "python -c \"import json, pathlib; pathlib.Path('runs/{request_id}').mkdir(parents=True, exist_ok=True); pathlib.Path('runs/{request_id}/feishu_review_sync.json').write_text(json.dumps({{'source':'{source}','mode':'dry_run'}}, ensure_ascii=False), encoding='utf-8')\""
+      ],
+      "success_criteria": [
+        "只写核对表 dry-run 结果",
+        "不直接写总表"
+      ]
+    }
+  ]
+}

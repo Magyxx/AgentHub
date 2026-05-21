@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release Snapshot",
+  "type": "object",
+  "required": [
+    "snapshot_id",
+    "version",
+    "generated_at",
+    "git_branch",
+    "commit_candidate",
+    "tag_candidate",
+    "included_changes",
+    "excluded_changes",
+    "test_results",
+    "blocking_risks",
+    "user_approval_status"
+  ],
+  "properties": {
+    "snapshot_id": { "type": "string" },
+    "version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "git_branch": { "type": "string" },
+    "commit_candidate": { "type": "string" },
+    "tag_candidate": { "type": "string" },
+    "included_changes": { "type": "array", "items": { "type": "string" } },
+    "excluded_changes": { "type": "array", "items": { "type": "string" } },
+    "test_results": { "type": "array", "items": { "type": "string" } },
+    "blocking_risks": { "type": "array", "items": { "type": "string" } },
+    "user_approval_status": { "enum": ["pending", "approved", "rejected", "deferred"] },
+    "auto_git_add": { "type": "boolean" },
+    "auto_commit": { "type": "boolean" },
+    "auto_push": { "type": "boolean" },
+    "auto_create_release": { "type": "boolean" }
+  }
+}

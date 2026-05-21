@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HookEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "hook_name", "actor", "payload", "created_at"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "hook_name": {
+      "type": "string",
+      "enum": [
+        "PreToolRequest",
+        "PostToolResult",
+        "PreExecutorStart",
+        "PostExecutorFinish",
+        "PreTaskPlanWrite",
+        "PostTaskPlanWrite",
+        "PreApprovalCreate",
+        "PostApprovalDecision",
+        "PreMerge",
+        "RunStop"
+      ]
+    },
+    "actor": { "type": "string" },
+    "payload": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

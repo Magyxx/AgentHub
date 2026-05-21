@@ -1,0 +1,96 @@
+{
+  "request_id": "control-layer-maturity-001",
+  "status": "passed",
+  "gates": [
+    {
+      "gate": "Gate 1：Project onboarding 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "found projects\\jiyuju\\project_profile.json",
+        "found projects\\bytedance_comp\\project_profile.json",
+        "found docs\\PROJECT_ONBOARDING_CHECKLIST.md"
+      ],
+      "blocking_issues": [],
+      "next_action": "new projects enter through profile + constraints + policy + templates"
+    },
+    {
+      "gate": "Gate 2：Permission / approval 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "default policy denies secrets, asks for DB write, and limits edits to allowed_files"
+      ],
+      "blocking_issues": [],
+      "next_action": "keep approvals before DB write, merge, executor, and external submission"
+    },
+    {
+      "gate": "Gate 3：Artifact -> evaluation -> backlog -> proposal 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "architecture_backlog records: 4",
+        "artifact_review pending count: 10"
+      ],
+      "blocking_issues": [],
+      "next_action": "route accepted artifact through evaluation, backlog, proposal, user approval, then task_plan"
+    },
+    {
+      "gate": "Gate 4：Daily research 是否可运行",
+      "status": "passed",
+      "evidence": [
+        "daily jobs registered: architecture_self_upgrade_daily, ai_breakthrough_daily",
+        "current mode supports dry_run when real network tools are unavailable"
+      ],
+      "blocking_issues": [],
+      "next_action": "run daily_research run-all and review generated backlog candidates"
+    },
+    {
+      "gate": "Gate 5：Skill governance 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "karpathy-coding-discipline status=draft",
+        "registered skill count=7"
+      ],
+      "blocking_issues": [],
+      "next_action": "keep skills review-only until explicit approval"
+    },
+    {
+      "gate": "Gate 6：Registry / module swap 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "executor/model/tool registries instantiate independently",
+        "HookEngine accepts new handlers without changing graph"
+      ],
+      "blocking_issues": [],
+      "next_action": "add new integrations through registries and hooks, not graph rewrites"
+    },
+    {
+      "gate": "Gate 7：Checkpoint / audit 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "found orchestrator\\checkpoints.py",
+        "found orchestrator\\audit.py"
+      ],
+      "blocking_issues": [],
+      "next_action": "keep per-task task_input, executor_result, changed_files and audit events"
+    },
+    {
+      "gate": "Gate 8：Workbench review visibility 是否成熟",
+      "status": "passed",
+      "evidence": [
+        "workbench exposes artifact review list/detail/create-backlog paths"
+      ],
+      "blocking_issues": [],
+      "next_action": "keep workbench review-only; no one-click task_plan execution"
+    },
+    {
+      "gate": "Gate 9：是否可以明天开始 bytedance_comp 正式内容开发",
+      "status": "passed",
+      "evidence": [
+        "bytedance_comp is onboarded and current work summary exists",
+        "business development should wait for scoring criteria before implementation"
+      ],
+      "blocking_issues": [],
+      "next_action": "after scoring criteria arrives, start from draft task_plan and user approval"
+    }
+  ],
+  "final_conclusion": "A. 可以明天在评分标准公布后正式推进 bytedance_comp 内容。"
+}

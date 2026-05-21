@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tool Result Cache Record",
+  "type": "object",
+  "required": [
+    "cache_id",
+    "tool_name",
+    "query_hash",
+    "query_summary",
+    "mode",
+    "summary",
+    "created_at",
+    "evidence_level",
+    "requires_real_tool_run"
+  ],
+  "properties": {
+    "cache_id": { "type": "string", "minLength": 1 },
+    "tool_name": { "type": "string", "minLength": 1 },
+    "query_hash": { "type": "string", "minLength": 1 },
+    "query_summary": { "type": "string" },
+    "mode": { "type": "string", "enum": ["dry_run", "fixture", "real_tool", "manual"] },
+    "source_url_or_ref": { "type": ["string", "null"] },
+    "raw_result_path": { "type": ["string", "null"] },
+    "summary": { "type": "string" },
+    "created_at": { "type": "string" },
+    "expires_at": { "type": ["string", "null"] },
+    "evidence_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "failure_reason": { "type": ["string", "null"] },
+    "requires_real_tool_run": { "type": "boolean" },
+    "reused_cache": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "user_requirement", "repo_path", "base_branch", "tasks"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "user_requirement": { "type": "string" },
+    "repo_path": { "type": "string" },
+    "base_branch": { "type": "string" },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "task_spec.schema.json" }
+    }
+  }
+}

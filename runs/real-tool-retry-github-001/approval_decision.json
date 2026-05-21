@@ -1,0 +1,11 @@
+{
+  "request_id": "real-tool-retry-github-001",
+  "tool_name": "github_search",
+  "requested_decision": "approve_once",
+  "effective_decision": "blocked_by_auth_health_gate",
+  "auth_status": "unhealthy",
+  "search_executed": false,
+  "reason": "Connector auth health check failed before github_search execution.",
+  "failure_reason": "GitHub connector authentication token expired: 401 token_expired",
+  "created_at": "2026-05-20T22:50:00+08:00"
+}

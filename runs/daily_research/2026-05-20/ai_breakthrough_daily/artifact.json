@@ -1,0 +1,25 @@
+{
+  "artifact_id": "ai_breakthrough_scout-2026-05-20-dry_run",
+  "agent_id": "ai_breakthrough_scout",
+  "title": "每日 AI 技术突破学习材料",
+  "content": "每日 AI 技术突破学习材料\n\n模式：dry_run\n\n事实：本次运行未联网、未调用外部检索工具、未读取 secret，也未修改代码。\n\n推断：整理 AI 技术领域最新突破的学习线索，优先作为学习材料归档，不直接进入实现计划。\n\n建议：先把产物保存为 artifact，再由 Codex evaluation 判断是否进入 backlog，最后等待用户审批。不得直接生成可执行 task_plan。",
+  "source_summary": "dry-run placeholder; no network source was queried",
+  "source_urls": [],
+  "evidence_level": "low",
+  "created_at": "2026-05-20T12:09:33.542614+00:00",
+  "mode": "dry_run",
+  "requires_real_tool_run": true,
+  "facts": [
+    "未联网",
+    "未修改代码",
+    "未读取 secret"
+  ],
+  "inferences": [
+    "整理 AI 技术领域最新突破的学习线索，优先作为学习材料归档，不直接进入实现计划。"
+  ],
+  "recommendations": [
+    "进入 artifact review",
+    "由 Codex evaluation 判断是否进入 backlog",
+    "需要真实联网调研后再提升证据等级"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "title",
+    "role",
+    "executor",
+    "worktree",
+    "allowed_files",
+    "forbidden_files",
+    "inputs",
+    "success_criteria"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "executor": {
+      "type": "string",
+      "enum": [
+        "codex_exec",
+        "aider",
+        "openhands_docker",
+        "script",
+        "deepseek_flash",
+        "deepseek_low",
+        "deepseek_pro",
+        "deepseek_pro_1",
+        "deepseek_pro_2",
+        "deepseek_pro_3"
+      ]
+    },
+    "worktree": { "type": "string", "minLength": 1 },
+    "allowed_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "forbidden_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "inputs": { "type": "object" },
+    "success_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "commands": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "needs_approval": { "type": "boolean" },
+    "max_retries": { "type": "integer", "minimum": 0, "maximum": 5 }
+  }
+}

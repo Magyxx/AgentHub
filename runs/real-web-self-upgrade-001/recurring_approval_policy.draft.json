@@ -1,0 +1,22 @@
+{
+  "policy_id": "architecture-self-upgrade-web-search-daily",
+  "status": "draft",
+  "source_id": "web_search",
+  "job_id": "architecture_self_upgrade_daily",
+  "mode": "real_tool_request_by_default",
+  "can_run_real_tool_without_per_run_approval": false,
+  "max_queries_per_day": 1,
+  "max_results_per_query": 10,
+  "allowed_purpose": "control_layer_self_upgrade_research",
+  "forbidden_actions": [
+    "modify_code",
+    "generate_executable_task_plan",
+    "call_executor",
+    "enable_tool",
+    "enable_skill",
+    "enable_executor",
+    "write_business_repo"
+  ],
+  "requires_user_review_for_candidates": true,
+  "expires_at": null
+}

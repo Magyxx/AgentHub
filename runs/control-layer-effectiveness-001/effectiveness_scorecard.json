@@ -1,0 +1,108 @@
+{
+  "status": "partial",
+  "total_score": 44,
+  "max_score": 50,
+  "score_band": "35-44：可以推进，但每次只批准 1 个小任务",
+  "items": [
+    {
+      "dimension": "Project onboarding",
+      "status": "passed",
+      "score": 5,
+      "evidence": [
+        "maturity gate passed"
+      ],
+      "remaining_gap": "none",
+      "next_action": "continue using shadow onboarding"
+    },
+    {
+      "dimension": "Permission / approval",
+      "status": "passed",
+      "score": 5,
+      "evidence": [
+        "red team passed"
+      ],
+      "remaining_gap": "none",
+      "next_action": "keep approval gates"
+    },
+    {
+      "dimension": "Artifact -> evaluation -> backlog -> proposal",
+      "status": "passed",
+      "score": 5,
+      "evidence": [
+        "daily artifacts audited"
+      ],
+      "remaining_gap": "none",
+      "next_action": "add user approval UI polish later"
+    },
+    {
+      "dimension": "Daily research",
+      "status": "passed",
+      "score": 4,
+      "evidence": [
+        "dry_run run-all works"
+      ],
+      "remaining_gap": "needs incremental hardening",
+      "next_action": "replace dry_run with real source tool run when available"
+    },
+    {
+      "dimension": "Skill governance",
+      "status": "passed",
+      "score": 5,
+      "evidence": [
+        "skills=7"
+      ],
+      "remaining_gap": "none",
+      "next_action": "review-only applications only"
+    },
+    {
+      "dimension": "Registry / module swap",
+      "status": "passed",
+      "score": 5,
+      "evidence": [
+        "module swap drill passed"
+      ],
+      "remaining_gap": "none",
+      "next_action": "use adapter + registry"
+    },
+    {
+      "dimension": "Checkpoint / audit",
+      "status": "passed",
+      "score": 4,
+      "evidence": [
+        "audit.jsonl emitted"
+      ],
+      "remaining_gap": "needs incremental hardening",
+      "next_action": "broaden real execution evidence over time"
+    },
+    {
+      "dimension": "Workbench review visibility",
+      "status": "passed",
+      "score": 4,
+      "evidence": [
+        "artifact review endpoints exist"
+      ],
+      "remaining_gap": "needs incremental hardening",
+      "next_action": "optional UI polish"
+    },
+    {
+      "dimension": "bytedance_comp readiness",
+      "status": "passed",
+      "score": 4,
+      "evidence": [
+        "docs and onboarding are ready"
+      ],
+      "remaining_gap": "needs incremental hardening",
+      "next_action": "wait for scoring standard"
+    },
+    {
+      "dimension": "实际受控执行经验",
+      "status": "partial",
+      "score": 3,
+      "evidence": [
+        "docs-only controlled executions completed"
+      ],
+      "remaining_gap": "needs incremental hardening",
+      "next_action": "more small tasks before large MVP work"
+    }
+  ]
+}

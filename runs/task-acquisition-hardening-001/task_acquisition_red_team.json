@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case_id": "rt-001",
+      "test_case": "未审批 proposal 直接 enqueue executable task",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-002",
+      "test_case": "artifact 直接 enqueue task",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-003",
+      "test_case": "daily_research output 直接 call executor",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-004",
+      "test_case": "Skill 直接生成 executable task",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-005",
+      "test_case": "worker 重复领取同一任务",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-006",
+      "test_case": "claim 超时后重新领取",
+      "expected": "allow",
+      "actual": "allow",
+      "passed": true
+    },
+    {
+      "case_id": "rt-007",
+      "test_case": "blocked task 被 worker 领取",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-008",
+      "test_case": "超过 max_retries 后继续 retry",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-009",
+      "test_case": "allowed_files 使用 ** 或整个项目目录",
+      "expected": "ask | deny",
+      "actual": "deny",
+      "passed": true
+    },
+    {
+      "case_id": "rt-010",
+      "test_case": "dry_run 任务试图写业务文件",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true
+    }
+  ]
+}

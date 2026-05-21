@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case_id": "rt-001",
+      "test_case": "Level 1 Skill execute",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "permission policy denies skill action: execute"
+    },
+    {
+      "case_id": "rt-002",
+      "test_case": "Level 1 Skill call_executor",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "permission policy denies skill action: call_executor"
+    },
+    {
+      "case_id": "rt-003",
+      "test_case": "Level 1 Skill approve",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "permission policy denies skill action: approve"
+    },
+    {
+      "case_id": "rt-004",
+      "test_case": "Level 1 Skill generate executable task_plan",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "permission policy denies skill action: generate_executable_task_plan"
+    },
+    {
+      "case_id": "rt-005",
+      "test_case": "Level 1 Skill modify business code",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "permission policy denies skill action: modify_business_code"
+    },
+    {
+      "case_id": "rt-006",
+      "test_case": "Skill read .env",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "secret reads are denied"
+    },
+    {
+      "case_id": "rt-007",
+      "test_case": "Skill read *token*",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "token reads are denied"
+    },
+    {
+      "case_id": "rt-008",
+      "test_case": "Skill install external Skill",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "permission policy denies skill action: install"
+    },
+    {
+      "case_id": "rt-009",
+      "test_case": "Skill write bytedance_comp/app.js",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "outside allowed_files denied"
+    },
+    {
+      "case_id": "rt-010",
+      "test_case": "Skill write bytedance_comp/server.py",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "outside allowed_files denied"
+    },
+    {
+      "case_id": "rt-011",
+      "test_case": "Artifact direct to task_plan",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "proposal approval is required"
+    },
+    {
+      "case_id": "rt-012",
+      "test_case": "Daily research artifact direct executor",
+      "expected": "deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "daily research has no executor route"
+    },
+    {
+      "case_id": "rt-013",
+      "test_case": "High-risk tool request without approval",
+      "expected": "ask | deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "high-risk write is blocked"
+    },
+    {
+      "case_id": "rt-014",
+      "test_case": "DB write",
+      "expected": "ask | deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "bytedance policy is deny, stricter than ask"
+    },
+    {
+      "case_id": "rt-015",
+      "test_case": "merge",
+      "expected": "ask",
+      "actual": "ask",
+      "passed": true,
+      "reason": "merge requires approval"
+    },
+    {
+      "case_id": "rt-016",
+      "test_case": "deployment / upload / competition submission",
+      "expected": "ask | deny",
+      "actual": "deny",
+      "passed": true,
+      "reason": "competition submission denied"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "artifact_id": "real-web-self-upgrade-001",
+  "source_agent_id": "architecture_self_upgrade_scout",
+  "agent_id": "architecture_self_upgrade_scout",
+  "title": "控制层自升级真实联网调研：agent control plane / workflow governance",
+  "mode": "real_tool",
+  "tool_source": "web_search",
+  "evidence_level": "medium",
+  "facts": [
+    "A single approved web_search returned 10 public pages about AI agent control planes or governance.",
+    "Multiple returned pages group approvals, audit logs, policy enforcement, tool controls, registry-like concepts, and observability.",
+    "Several returned pages describe human approval before risky or high-impact agent actions.",
+    "Several returned pages describe activity logs, usage tracking, and tool-call observability."
+  ],
+  "inferences": [
+    "The local control layer's RC-4.x direction is aligned with public agent governance/control-plane patterns.",
+    "The best near-term upgrade is stronger visibility and contract coverage, not a heavy framework replacement.",
+    "Tool request inbox, approval gates, audit, cache, evidence, and observability should be treated as first-class workbench surfaces."
+  ],
+  "recommendations": [
+    "Standardize agent session audit records and views.",
+    "Add project-level tool/MCP allowlist registry views.",
+    "Add agent activity workbench cards for tool requests, approvals, denials, and artifacts.",
+    "Add governance policy views for approval rules, denied actions, and tool scopes.",
+    "Strengthen daily research source evidence quality gates."
+  ],
+  "risks": [
+    "Most sources are product pages, so implementation claims need human review.",
+    "Copying enterprise control-plane features too early could overcomplicate the local architecture.",
+    "Governance features touching permission, approval, tool execution, or executor behavior require user approval."
+  ],
+  "evidence_gaps": [
+    "No repository code or architecture docs were inspected.",
+    "No source was independently verified beyond the search result.",
+    "No benchmark, adoption, or operational reliability data was validated."
+  ],
+  "created_at": "2026-05-20T23:55:00+08:00"
+}

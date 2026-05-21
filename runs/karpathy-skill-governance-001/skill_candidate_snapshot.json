@@ -1,0 +1,30 @@
+{
+  "request_id": "karpathy-skill-governance-001",
+  "candidate_source": "andrej-karpathy-skills",
+  "local_skill_id": "karpathy-coding-discipline",
+  "external_install_performed": false,
+  "business_repo_modified": false,
+  "skill_enabled": false,
+  "enabled_for_jiyuju": false,
+  "backlog_path": "projects/control_layer/skill_backlog.jsonl",
+  "skill_profile_path": "projects/control_layer/skills/karpathy-coding-discipline.json",
+  "status": {
+    "backlog": "converted_to_skill_draft",
+    "registry": "draft",
+    "load_policy": "manual",
+    "install_status": "not_installed",
+    "enable_status": "not_enabled"
+  },
+  "permissions": {
+    "can_generate_executable_task_plan": false,
+    "can_modify_code": false,
+    "can_call_executor": false,
+    "can_approve": false,
+    "can_auto_enable": false
+  },
+  "verification": {
+    "skill_backlog_validate": "ok",
+    "skill_governance_validate": "ok",
+    "unittest_discover": "88 tests OK"
+  }
+}

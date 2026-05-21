@@ -1,0 +1,78 @@
+{
+  "project_id": "jiyuju",
+  "project_name": "吉鱼局",
+  "project_type": "wechat_miniprogram_cloudbase",
+  "repo_path": "D:/code/road_to_boss",
+  "base_branch": "main",
+  "default_executor": "codex_exec",
+  "high_executor": "codex_exec",
+  "approval_reviewer_executor": "codex_exec",
+  "patch_executor": "aider_patch",
+  "mid_executor": "deepseek_pro",
+  "mid_executor_1": "deepseek_pro_1",
+  "mid_executor_2": "deepseek_pro_2",
+  "mid_executor_3": "deepseek_pro_3",
+  "simple_executor": "deepseek_flash",
+  "script_executor": "script",
+  "low_cost_executor": "deepseek_flash",
+  "main_dirs": {
+    "miniprogram": "miniprogram/",
+    "cloudfunctions": "cloudfunctions/",
+    "database": "database/",
+    "docs": "docs/"
+  },
+  "constraints_file": "projects/jiyuju/constraints.md",
+  "permission_policy_file": "projects/jiyuju/permission_policy.json",
+  "task_templates_dir": "projects/jiyuju/task_templates",
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "*secret*",
+    "*token*",
+    "**/.env",
+    "**/.env.*",
+    "**/*secret*",
+    "**/*token*",
+    "**/secrets.*",
+    "project.private.config.json",
+    "prod_migrations/*"
+  ],
+  "mcp_servers": [
+    "project_env",
+    "db_read",
+    "feishu"
+  ],
+  "risk_rules": {
+    "requires_approval_keywords": [
+      "支付",
+      "担保",
+      "租赁",
+      "平台回收",
+      "回收",
+      "退款",
+      "仲裁",
+      "数据库迁移",
+      "删除数据",
+      "merge",
+      "生产环境",
+      "写库",
+      "迁移",
+      "飞书总表",
+      "总表"
+    ],
+    "forbidden_product_keywords": [
+      "担保",
+      "租赁",
+      "在线支付",
+      "平台担保",
+      "平台代收款",
+      "押金",
+      "平台买断",
+      "回收估价",
+      "平台回收",
+      "回收",
+      "退款",
+      "仲裁"
+    ]
+  }
+}

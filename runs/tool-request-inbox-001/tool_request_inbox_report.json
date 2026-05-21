@@ -1,0 +1,34 @@
+{
+  "request_count": 2,
+  "counts": {
+    "pending": 1,
+    "blocked": 1,
+    "deferred": 0,
+    "approved_once": 0,
+    "rejected": 0,
+    "expired": 0,
+    "consumed": 0,
+    "completed": 0
+  },
+  "needs_user_input": [
+    {
+      "tool_request_id": "github-repo-read-request-001",
+      "required_user_inputs": [
+        "target_repo",
+        "target_path",
+        "user_decision"
+      ]
+    }
+  ],
+  "auth_blocked": [
+    {
+      "tool_request_id": "real-tool-request-001",
+      "source_id": "github_public_search",
+      "auth_status": "expired"
+    }
+  ],
+  "future_approvable": [
+    "github-repo-read-request-001"
+  ],
+  "approved_once_reuse_risk": false
+}

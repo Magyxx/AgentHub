@@ -1,0 +1,27 @@
+{
+  "folders": [
+    {
+      "name": "multi-agent-control",
+      "path": "D:/code/Muti-agent-Architecture"
+    },
+    {
+      "name": "zdh-academic-materials",
+      "path": "D:/code/zdh"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.venv": true,
+      "**/__pycache__": true,
+      "**/generated_outputs": true,
+      "**/runtime/tmp": true
+    },
+    "search.exclude": {
+      "**/.venv": true,
+      "**/generated_outputs": true,
+      "**/runtime": true,
+      "**/uploads": true,
+      "**/filled_documents": true
+    }
+  }
+}

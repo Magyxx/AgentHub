@@ -1,0 +1,41 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+[mcp_servers.project_env]
+command = "python"
+args = ["-m", "mcp_servers.project_env.server"]
+cwd = "."
+enabled_tools = [
+  "get_env_summary",
+  "healthcheck",
+  "run_tests",
+  "tail_logs"
+]
+tool_timeout_sec = 60
+
+[mcp_servers.db_read]
+command = "python"
+args = ["-m", "mcp_servers.db_read.server"]
+cwd = "."
+enabled_tools = [
+  "describe_schema",
+  "select_sample",
+  "explain_query",
+  "validate_mapping"
+]
+tool_timeout_sec = 60
+
+[mcp_servers.feishu]
+url = "http://127.0.0.1:8711/mcp"
+bearer_token_env_var = "LOCAL_MCP_TOKEN"
+enabled_tools = [
+  "list_bitable_fields",
+  "validate_record_payload",
+  "upsert_review_row",
+  "submit_approved_records_to_main_table"
+]
+tool_timeout_sec = 60

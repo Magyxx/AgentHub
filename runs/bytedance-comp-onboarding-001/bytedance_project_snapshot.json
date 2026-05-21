@@ -1,0 +1,26 @@
+{
+  "request_id": "bytedance-comp-onboarding-001",
+  "project_id": "bytedance_comp",
+  "repo_path": "D:/code/bytedance_comp",
+  "business_repo_modified": false,
+  "external_skill_installed": false,
+  "skill_enabled": false,
+  "shadow_onboarding_status": "passed",
+  "observed_top_level": [
+    "data",
+    "docs",
+    "multi_agent",
+    "tools",
+    "agenthub_v2.css",
+    "agenthub_v2.html",
+    "agenthub_v2.js",
+    "app.js",
+    "index.html",
+    "README.md",
+    "server.py",
+    "styles.css"
+  ],
+  "secret_or_private_files_read": false,
+  "local_db_content_read": false,
+  "next_allowed_action": "generate_draft_task_plan_only"
+}

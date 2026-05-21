@@ -1,0 +1,29 @@
+{
+  "request_id": "jiyuju-docs-constraints-001",
+  "task_id": "docs-mvp-constraints-001",
+  "mode": "controlled_execution_single_task",
+  "repo_path": "D:/code/road_to_boss",
+  "created_dirs": [
+    "docs"
+  ],
+  "changed_files": [
+    {
+      "path": "docs/MVP_CONSTRAINTS.md",
+      "absolute_path": "D:/code/road_to_boss/docs/MVP_CONSTRAINTS.md",
+      "change_type": "created",
+      "sha256": "1C92C3AF3230098C25A22B3F7A2D3467900A2D3A35C32AAC2866FC854183E837",
+      "bytes": 3805
+    }
+  ],
+  "forbidden_paths_touched": [],
+  "excluded_tasks": [
+    "cloud-items-function-001",
+    "database-items-schema-doc-001",
+    "miniprogram-publish-page-001",
+    "miniprogram-list-page-001",
+    "miniprogram-detail-page-001",
+    "qa-mvp-boundary-review-001",
+    "manual-acceptance-checklist-001"
+  ],
+  "verified_at": "2026-05-18T15:38:52.340039+00:00"
+}

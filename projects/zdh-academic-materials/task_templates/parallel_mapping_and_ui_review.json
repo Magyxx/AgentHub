@@ -1,0 +1,107 @@
+{
+  "template_id": "parallel_mapping_and_ui_review",
+  "description": "Parallel zdh analysis plan: one DeepSeek Pro reviews Word mapping, one DeepSeek Pro reviews Excel mapping, and one Flash worker reviews UI polish. Workers only write isolated report files under agent_runs.",
+  "default_tasks": [
+    {
+      "task_id_pattern": "zdh-{scope}-word-mapping-pro-001",
+      "title": "分析 zdh Word 文档映射问题",
+      "role": "word-mapping-analyst",
+      "executor": "mid_executor_1",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/word_mapping_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/word_mapping_analysis.md",
+        "task_kind": "word_mapping_analysis",
+        "focus_files": [
+          "academic_management/document_filler.py",
+          "academic_management/narrative_fact_builder.py",
+          "academic_management/fact_ledger.py",
+          "docs/narrative_field_mapping.md",
+          "docs/narrative_intermediate_schema.md",
+          "docs/fact_coverage_spec.md",
+          "docs/regression_checklist_narrative.md"
+        ],
+        "analysis_rules": [
+          "只读源码和文档，不修改 zdh 业务文件",
+          "重点说明 Word 模板占位符、事实字段、段落叙述生成之间的映射链路",
+          "指出最容易导致空字段、错字段、识别成功但填充失败的原因",
+          "给出下一步可派给 Codex 或 Aider 的最小补丁任务"
+        ]
+      },
+      "success_criteria": [
+        "输出 Word 映射链路说明",
+        "列出 Word 映射高风险点和缺失字段",
+        "给出可执行的下一步修复任务建议",
+        "结果只写入 agent_runs/{request_id}/word_mapping_analysis.md"
+      ]
+    },
+    {
+      "task_id_pattern": "zdh-{scope}-excel-mapping-pro-001",
+      "title": "分析 zdh Excel 文档映射问题",
+      "role": "excel-mapping-analyst",
+      "executor": "mid_executor_2",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/excel_mapping_analysis.md"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/excel_mapping_analysis.md",
+        "task_kind": "excel_mapping_analysis",
+        "focus_files": [
+          "academic_management/excel_fill_profiles.py",
+          "academic_management/excel_template_engine.py",
+          "academic_management/document_filler.py",
+          "academic_management/routes.py",
+          "academic_management/tools/run_sunxutao_excel_regression.py",
+          "docs/regression_checklist_narrative.md",
+          "docs/data_quality_checklist.md"
+        ],
+        "analysis_rules": [
+          "只读源码和文档，不修改 zdh 业务文件",
+          "重点说明 Excel profile、payload、单元格写入和预览确认之间的映射链路",
+          "指出多 sheet、合并单元格、空值、日期、单位、附件来源导致的风险",
+          "给出下一步可派给 Codex 或 Aider 的最小补丁任务"
+        ]
+      },
+      "success_criteria": [
+        "输出 Excel 映射链路说明",
+        "列出 Excel 映射高风险点和缺失字段",
+        "给出可执行的下一步修复任务建议",
+        "结果只写入 agent_runs/{request_id}/excel_mapping_analysis.md"
+      ]
+    },
+    {
+      "task_id_pattern": "zdh-{scope}-ui-polish-flash-001",
+      "title": "整理 zdh 页面美化建议",
+      "role": "ui-polish-reviewer",
+      "executor": "simple_executor",
+      "allowed_file_patterns": [
+        "agent_runs/{request_id}/ui_polish_suggestions.md"
+      ],
+      "inputs": {
+        "output_path": "agent_runs/{request_id}/ui_polish_suggestions.md",
+        "task_kind": "ui_polish_review",
+        "focus_files": [
+          "academic_management/templates/base.html",
+          "academic_management/templates/smart_fill.html",
+          "academic_management/templates/smart_fill_preview.html",
+          "academic_management/templates/material_annotations.html",
+          "academic_management/templates/teacher_profile.html",
+          "academic_management/templates/scoring_dashboard.html",
+          "academic_management/static/app-bootstrap-fallback.css"
+        ],
+        "analysis_rules": [
+          "只做页面美化建议，不修改 zdh 业务文件",
+          "重点关注页面信息密度、表单可读性、按钮层级、预览确认流程、移动端布局",
+          "按优先级输出可派发的小任务，避免大改视觉体系"
+        ]
+      },
+      "success_criteria": [
+        "输出页面美化建议清单",
+        "标注 P0/P1/P2 优先级",
+        "给出下一步适合低级模型或 Aider 执行的页面 patch 任务",
+        "结果只写入 agent_runs/{request_id}/ui_polish_suggestions.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BacklogProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_id",
+    "source_artifact_id",
+    "codex_evaluation",
+    "title",
+    "summary",
+    "user_decision",
+    "created_at"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string" },
+    "source_artifact_id": { "type": "string" },
+    "codex_evaluation": { "$ref": "codex_evaluation.schema.json" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "task_plan_hint": { "type": "object" },
+    "user_decision": {
+      "type": "string",
+      "enum": ["pending", "approved", "rejected", "deferred"]
+    },
+    "created_at": { "type": "string" },
+    "decided_at": { "type": "string" }
+  }
+}

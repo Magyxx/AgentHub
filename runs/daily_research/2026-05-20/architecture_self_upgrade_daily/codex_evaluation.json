@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "eval-650d6579-5194-4375-a30e-a84cb2c9dae9",
+  "artifact_id": "architecture_self_upgrade_scout-2026-05-20-dry_run",
+  "source_artifact_id": "architecture_self_upgrade_scout-2026-05-20-dry_run",
+  "decision": "candidate",
+  "risk_level": "medium",
+  "fits_control_layer": true,
+  "requires_user_approval": true,
+  "evidence_gaps": [
+    "dry_run mode; real source retrieval is still required"
+  ],
+  "recommended_next_action": "create_backlog",
+  "rationale": "Architecture self-upgrade research can enter backlog review, but needs user approval before execution.",
+  "risks": [
+    "may affect permissions, tools, executors, or approval flow"
+  ],
+  "next_actions": [],
+  "created_at": "2026-05-20T12:09:33.540538+00:00"
+}

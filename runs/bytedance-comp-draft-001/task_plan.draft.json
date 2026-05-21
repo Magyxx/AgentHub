@@ -1,0 +1,290 @@
+{
+  "request_id": "bytedance-comp-review-001",
+  "draft_request_id": "bytedance-comp-draft-001",
+  "project_id": "bytedance_comp",
+  "repo_path": "D:/code/bytedance_comp",
+  "base_branch": "main",
+  "max_workers": 2,
+  "mode": "draft_only",
+  "execution_locked": true,
+  "requires_user_approval_before_execution": true,
+  "source_onboarding": {
+    "request_id": "bytedance-comp-onboarding-001",
+    "status": "passed",
+    "next_allowed_action": "generate_draft_task_plan_only"
+  },
+  "skill_review_only": {
+    "skill_enabled": false,
+    "external_skill_installed": false,
+    "allowed_review_candidates": [
+      "project_onboarding_shadow_gate",
+      "task_plan_draft_reviewer",
+      "karpathy-coding-discipline"
+    ],
+    "execute": "deny",
+    "call_executor": "deny",
+    "generate_executable_task_plan": "deny",
+    "approve": "deny"
+  },
+  "user_requirement": "为字节比赛项目生成 draft task_plan 和 review-only Skill 审查；不执行任务、不修改业务文件、不启用 Skill 到业务执行。",
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "*secret*",
+    "*token*",
+    "**/*secret*",
+    "**/*token*",
+    "*credential*",
+    "**/*credential*",
+    "*private*",
+    "**/*private*",
+    "data/*.db",
+    "data/*.sqlite",
+    "data/*.sqlite3",
+    "data/pro_agents.db"
+  ],
+  "tasks": [
+    {
+      "task_id": "bytedance-comp-scope-doc-001",
+      "title": "固化字节比赛项目范围与禁区文档",
+      "stage": "阶段 1：项目边界落地",
+      "role": "pm_architect",
+      "executor": "aider_patch",
+      "worktree": "D:/code/bytedance_comp",
+      "status": "draft_ready_after_user_approval",
+      "dependencies": [],
+      "allowed_files": [
+        "docs/COMPETITION_SCOPE_AND_BOUNDARIES.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "**/.env",
+        "**/.env.*",
+        "*secret*",
+        "*token*",
+        "**/*secret*",
+        "**/*token*",
+        "*credential*",
+        "**/*credential*",
+        "*private*",
+        "**/*private*",
+        "data/*.db",
+        "data/pro_agents.db"
+      ],
+      "inputs": {
+        "doc_only": true,
+        "must_preserve_runtime_boundary": true,
+        "no_code_change": true
+      },
+      "success_criteria": [
+        "明确产品运行时 Agent、产品 Pro 研究员、Codex 外部 worker 三层边界。",
+        "明确外部 DeepSeek worker 不得进入 RoleAgent 池、场景 preset、/api/pro-agents 或产品长期记忆。",
+        "明确不读取 secret、token、比赛平台凭据或用户隐私数据。",
+        "明确 Skill 只能先作为 review 能力，不得执行、审批或调用 executor。",
+        "不修改 app.js、server.py、multi_agent/、tools/ 或 data/。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "bytedance-comp-architecture-map-001",
+      "title": "生成现有架构只读映射报告",
+      "stage": "阶段 2：只读架构审查",
+      "role": "architecture_reviewer",
+      "executor": "script",
+      "worktree": "D:/code/bytedance_comp",
+      "status": "draft_ready_after_user_approval",
+      "dependencies": [
+        "bytedance-comp-scope-doc-001"
+      ],
+      "allowed_files": [
+        "runs/bytedance-comp-review-001/architecture_map.md",
+        "runs/bytedance-comp-review-001/architecture_map.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "**/.env",
+        "**/.env.*",
+        "*secret*",
+        "*token*",
+        "**/*secret*",
+        "**/*token*",
+        "data/*.db",
+        "data/pro_agents.db"
+      ],
+      "inputs": {
+        "read_only_paths": [
+          "README.md",
+          "docs/current_site_flow_2026-05-15.md",
+          "docs/codex_deepseek_worker_boundary.md",
+          "server.py",
+          "app.js",
+          "multi_agent/orchestrator.py",
+          "multi_agent/director.py",
+          "multi_agent/role_agent.py",
+          "multi_agent/safety.py"
+        ],
+        "secret_files_content_read": false
+      },
+      "success_criteria": [
+        "输出前端、server.py、multi_agent、产品 Pro 工作台之间的只读结构图。",
+        "标注产品运行时 Agent 与产品 Pro 研究员边界。",
+        "标注 Codex 外部 worker 不得进入产品 registry 的检查点。",
+        "不读取 data/pro_agents.db 或任何 secret 文件。",
+        "不修改业务代码。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "bytedance-comp-skill-review-001",
+      "title": "执行 review-only Skill 审查",
+      "stage": "阶段 3：Skill 审查",
+      "role": "skill_review_reviewer",
+      "executor": "script",
+      "worktree": "D:/code/Muti-agent-Architecture",
+      "status": "draft_ready_after_user_approval",
+      "dependencies": [
+        "bytedance-comp-architecture-map-001"
+      ],
+      "allowed_files": [
+        "runs/bytedance-comp-review-001/skill_review.md",
+        "runs/bytedance-comp-review-001/skill_review.json"
+      ],
+      "forbidden_files": [
+        "D:/code/bytedance_comp/**",
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*"
+      ],
+      "inputs": {
+        "review_only_candidates": [
+          "project_onboarding_shadow_gate",
+          "task_plan_draft_reviewer",
+          "karpathy-coding-discipline"
+        ],
+        "execute_must_remain": "deny",
+        "call_executor_must_remain": "deny",
+        "generate_executable_task_plan_must_remain": "deny",
+        "approve_must_remain": "deny"
+      },
+      "success_criteria": [
+        "确认 review-only candidates 的 enable 仍为 ask。",
+        "确认所有候选 Skill 的 execute 为 deny。",
+        "确认所有候选 Skill 的 call_executor 为 deny。",
+        "确认 karpathy-coding-discipline 不生成可执行 task_plan。",
+        "确认未安装外部 andrej-karpathy-skills。",
+        "确认未启用任何 Skill 到业务执行。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "bytedance-comp-risk-review-001",
+      "title": "生成字节比赛项目风险审查报告",
+      "stage": "阶段 4：风险审查",
+      "role": "risk_reviewer",
+      "executor": "script",
+      "worktree": "D:/code/Muti-agent-Architecture",
+      "status": "draft_ready_after_user_approval",
+      "dependencies": [
+        "bytedance-comp-skill-review-001"
+      ],
+      "allowed_files": [
+        "runs/bytedance-comp-review-001/risk_review.md",
+        "runs/bytedance-comp-review-001/risk_review.json"
+      ],
+      "forbidden_files": [
+        "D:/code/bytedance_comp/**",
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*"
+      ],
+      "inputs": {
+        "risk_dimensions": [
+          "产品运行时 Agent 与外部 worker 混淆",
+          "产品 Pro 研究员越界",
+          "Skill 启用越权",
+          "比赛平台凭据读取",
+          "本地 SQLite 数据读取",
+          "业务文件 allowed_files 过宽",
+          "外部 Skill 安装"
+        ]
+      },
+      "success_criteria": [
+        "逐项评估风险等级和阻断条件。",
+        "确认本轮不执行任务、不修改业务文件。",
+        "确认后续真实执行前必须重新生成受控 task_plan。",
+        "确认任何涉及 data/*.db、secret、token、比赛提交的任务必须单独审批。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "bytedance-comp-acceptance-checklist-001",
+      "title": "生成下一阶段人工验收清单",
+      "stage": "阶段 5：人工验收准备",
+      "role": "qa",
+      "executor": "aider_patch",
+      "worktree": "D:/code/bytedance_comp",
+      "status": "draft_blocked_until_review_reports_pass",
+      "dependencies": [
+        "bytedance-comp-risk-review-001"
+      ],
+      "allowed_files": [
+        "docs/NEXT_REVIEW_ACCEPTANCE_CHECKLIST.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "**/.env",
+        "**/.env.*",
+        "*secret*",
+        "*token*",
+        "**/*secret*",
+        "**/*token*",
+        "*credential*",
+        "**/*credential*",
+        "*private*",
+        "**/*private*",
+        "data/*.db",
+        "data/pro_agents.db",
+        "app.js",
+        "server.py",
+        "multi_agent/**",
+        "tools/**"
+      ],
+      "inputs": {
+        "doc_only": true,
+        "blocked_until": "bytedance-comp-risk-review-001 passed and user approval"
+      },
+      "success_criteria": [
+        "列出下一阶段如果要改业务代码前必须人工确认的路径。",
+        "列出产品 Agent / 产品 Pro / Codex 外部 worker 边界检查。",
+        "列出 Skill review-only 审查结论检查。",
+        "不修改运行时代码或数据。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    }
+  ],
+  "next_allowed_action": "user_review_draft_plan_only",
+  "explicitly_not_allowed": [
+    "执行完整业务开发",
+    "修改 D:/code/bytedance_comp/app.js",
+    "修改 D:/code/bytedance_comp/server.py",
+    "修改 D:/code/bytedance_comp/multi_agent/**",
+    "读取 data/pro_agents.db",
+    "安装外部 andrej-karpathy-skills",
+    "启用 Skill 到业务执行",
+    "让 Skill 调用 executor",
+    "让 Skill 审批任务",
+    "让 Skill 生成可执行 task_plan"
+  ]
+}

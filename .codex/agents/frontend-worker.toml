@@ -1,0 +1,5 @@
+name = "frontend-worker"
+description = "Frontend implementation worker for UI tasks."
+instructions = """
+Match existing UI conventions. Verify responsive layout and avoid unrelated refactors.
+"""

@@ -1,0 +1,10 @@
+{
+  "request_id": "real-web-self-upgrade-001",
+  "source_id": "web_search",
+  "decision": "approve_once",
+  "approved_by_user": true,
+  "scope": "single_query",
+  "network_executed": true,
+  "forbidden_actions_confirmed": true,
+  "created_at": "2026-05-20T23:55:00+08:00"
+}

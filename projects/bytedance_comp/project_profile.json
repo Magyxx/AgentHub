@@ -1,0 +1,83 @@
+{
+  "project_id": "bytedance_comp",
+  "project_name": "字节比赛项目",
+  "project_type": "web_multi_agent_competition",
+  "repo_path": "D:/code/bytedance_comp",
+  "base_branch": "main",
+  "default_executor": "codex_exec",
+  "high_executor": "codex_exec",
+  "approval_reviewer_executor": "codex_exec",
+  "patch_executor": "aider_patch",
+  "mid_executor": "deepseek_pro",
+  "mid_executor_1": "deepseek_pro_1",
+  "mid_executor_2": "deepseek_pro_2",
+  "mid_executor_3": "deepseek_pro_3",
+  "simple_executor": "deepseek_flash",
+  "script_executor": "script",
+  "low_cost_executor": "deepseek_flash",
+  "required_main_dirs": [
+    "app",
+    "multi_agent",
+    "docs",
+    "data",
+    "tools"
+  ],
+  "main_dirs": {
+    "app": ".",
+    "multi_agent": "multi_agent/",
+    "docs": "docs/",
+    "data": "data/",
+    "tools": "tools/"
+  },
+  "constraints_file": "projects/bytedance_comp/constraints.md",
+  "permission_policy_file": "projects/bytedance_comp/permission_policy.json",
+  "task_templates_dir": "projects/bytedance_comp/task_templates",
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "*secret*",
+    "*token*",
+    "**/*secret*",
+    "**/*token*",
+    "**/secrets.*",
+    "*credential*",
+    "**/*credential*",
+    "*private*",
+    "**/*private*",
+    "data/*.db",
+    "data/*.sqlite",
+    "data/*.sqlite3",
+    "data/pro_agents.db",
+    ".chrome-check/*"
+  ],
+  "mcp_servers": [
+    "project_env",
+    "db_read"
+  ],
+  "risk_rules": {
+    "requires_approval_keywords": [
+      "比赛平台",
+      "提交",
+      "部署",
+      "上线",
+      "写库",
+      "迁移",
+      "删除数据",
+      "merge",
+      "生产环境",
+      "API key",
+      "token",
+      "用户隐私"
+    ],
+    "forbidden_product_keywords": [
+      "外部 Skill 自动安装",
+      "Skill 自动启用",
+      "长期 Pro 进入产品角色池",
+      "自动提交比赛平台",
+      "读取用户隐私数据",
+      "读取平台凭据"
+    ]
+  }
+}

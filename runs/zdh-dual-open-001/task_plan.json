@@ -1,0 +1,61 @@
+{
+  "request_id": "zdh-dual-open-001",
+  "user_requirement": "迁移 zdh 学术材料管理系统，实现双开",
+  "repo_path": "D:\\code\\zdh",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "task_id": "zdh-academic-inventory-001",
+      "title": "盘点 zdh 学术材料管理系统 当前结构",
+      "role": "inventory-reviewer",
+      "executor": "deepseek_flash",
+      "worktree": "D:\\code\\zdh",
+      "allowed_files": [
+        "agent_runs/zdh-dual-open-001/zdh_inventory.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "academic_management/.env",
+        "academic_management/.env.*",
+        "academic_management/.venv/**",
+        "academic_management/instance/**",
+        "academic_management/generated_outputs/**",
+        "academic_management/runtime/**",
+        "runtime/**",
+        "uploads/**",
+        "filled_documents/**",
+        "*.pdf",
+        "*.docx",
+        "*.xlsx"
+      ],
+      "inputs": {
+        "project_id": "zdh-academic-materials",
+        "project_name": "学术材料管理系统 zdh",
+        "project_type": "academic_materials_flask_sqlite",
+        "constraints_file": "projects/zdh-academic-materials/constraints.md",
+        "user_requirement": "迁移 zdh 学术材料管理系统，实现双开",
+        "template_variables": {
+          "scope": "academic",
+          "scope_name": "学术材料管理系统",
+          "user_requirement": "迁移 zdh 学术材料管理系统，实现双开",
+          "request_id": "zdh-dual-open-001",
+          "project_id": "zdh-academic-materials",
+          "project_name": "学术材料管理系统 zdh"
+        },
+        "output_path": "agent_runs/zdh-dual-open-001/zdh_inventory.md",
+        "task_kind": "zdh_dual_open_inventory",
+        "focus_dirs": [
+          "academic_management/",
+          "docs/",
+          "tools/"
+        ]
+      },
+      "success_criteria": [
+        "生成 zdh 学术材料管理系统 的迁移盘点清单",
+        "区分控制层、业务层、运行产物和真实材料",
+        "标记必须由 Codex 或人工审批的关键节点"
+      ]
+    }
+  ]
+}

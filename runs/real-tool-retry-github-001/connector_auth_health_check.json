@@ -1,0 +1,18 @@
+{
+  "request_id": "real-tool-retry-github-001",
+  "tool_name": "github_search",
+  "connector_id": "github",
+  "auth_status": "unhealthy",
+  "decision": "deny",
+  "health_check_method": "github_get_profile",
+  "network_attempted": true,
+  "search_executed": false,
+  "failure_reason": "GitHub connector authentication token expired: 401 token_expired",
+  "raw_error": {
+    "status": 401,
+    "code": "token_expired",
+    "message": "Provided authentication token is expired. Please try signing in again."
+  },
+  "next_user_action": "Refresh or reconnect the GitHub connector, then request a new approve_once.",
+  "created_at": "2026-05-20T22:50:00+08:00"
+}

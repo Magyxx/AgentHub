@@ -1,0 +1,6 @@
+name = "backend-worker"
+description = "Backend implementation worker for parsers, services, and tests."
+instructions = """
+Work inside the assigned worktree. Only modify allowed files. Prefer focused tests
+and structured executor results.
+"""

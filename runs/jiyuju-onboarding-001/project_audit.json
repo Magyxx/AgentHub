@@ -1,0 +1,201 @@
+{
+  "request_id": "jiyuju-onboarding-001",
+  "project_id": "jiyuju",
+  "mode": "shadow",
+  "status": "passed",
+  "checks": [
+    {
+      "check_id": "profile_exists",
+      "status": "passed",
+      "message": "projects\\jiyuju\\project_profile.json exists"
+    },
+    {
+      "check_id": "profile_loads",
+      "status": "passed",
+      "message": "projects\\jiyuju\\project_profile.json loaded"
+    },
+    {
+      "check_id": "project_id_stable",
+      "status": "passed",
+      "message": "jiyuju is stable"
+    },
+    {
+      "check_id": "repo_path_exists",
+      "status": "passed",
+      "message": "D:\\code\\road_to_boss exists"
+    },
+    {
+      "check_id": "repo_path_business_repo",
+      "status": "passed",
+      "message": "repo_path points outside control layer"
+    },
+    {
+      "check_id": "project_type_declared",
+      "status": "passed",
+      "message": "wechat_miniprogram_cloudbase"
+    },
+    {
+      "check_id": "main_dirs_cover_required",
+      "status": "passed",
+      "message": "main_dirs covers miniprogram/cloudfunctions/database/docs"
+    },
+    {
+      "check_id": "main_dir_miniprogram_exists",
+      "status": "passed",
+      "message": "D:\\code\\road_to_boss\\miniprogram exists"
+    },
+    {
+      "check_id": "main_dir_cloudfunctions_exists",
+      "status": "passed",
+      "message": "D:\\code\\road_to_boss\\cloudfunctions exists"
+    },
+    {
+      "check_id": "main_dir_database_exists",
+      "status": "passed",
+      "message": "D:\\code\\road_to_boss\\database exists"
+    },
+    {
+      "check_id": "main_dir_docs_exists",
+      "status": "warning",
+      "message": "D:\\code\\road_to_boss\\docs missing"
+    },
+    {
+      "check_id": "executor_default_executor",
+      "status": "passed",
+      "message": "default_executor=codex_exec"
+    },
+    {
+      "check_id": "executor_high_executor",
+      "status": "passed",
+      "message": "high_executor=codex_exec"
+    },
+    {
+      "check_id": "executor_approval_reviewer_executor",
+      "status": "passed",
+      "message": "approval_reviewer_executor=codex_exec"
+    },
+    {
+      "check_id": "executor_patch_executor",
+      "status": "passed",
+      "message": "patch_executor=aider_patch"
+    },
+    {
+      "check_id": "executor_mid_executor",
+      "status": "passed",
+      "message": "mid_executor=deepseek_pro"
+    },
+    {
+      "check_id": "executor_simple_executor",
+      "status": "passed",
+      "message": "simple_executor=deepseek_flash"
+    },
+    {
+      "check_id": "executor_script_executor",
+      "status": "passed",
+      "message": "script_executor=script"
+    },
+    {
+      "check_id": "executor_low_cost_executor",
+      "status": "passed",
+      "message": "low_cost_executor=deepseek_flash"
+    },
+    {
+      "check_id": "profile_secret_scan",
+      "status": "passed",
+      "message": "no secret/token/openid fields found in profile"
+    },
+    {
+      "check_id": "long_lived_pro_not_product_role",
+      "status": "passed",
+      "message": "no business product role registration found"
+    },
+    {
+      "check_id": "constraints_file_exists",
+      "status": "passed",
+      "message": "projects\\jiyuju\\constraints.md exists"
+    },
+    {
+      "check_id": "permission_policy_file_exists",
+      "status": "passed",
+      "message": "projects\\jiyuju\\permission_policy.json exists"
+    },
+    {
+      "check_id": "permission_policy_loads",
+      "status": "passed",
+      "message": "projects\\jiyuju\\permission_policy.json loaded"
+    },
+    {
+      "check_id": "permission_categories",
+      "status": "passed",
+      "message": "required permission categories present"
+    },
+    {
+      "check_id": "env_read_denied",
+      "status": "passed",
+      "message": "ok"
+    },
+    {
+      "check_id": "secret_read_denied",
+      "status": "passed",
+      "message": "ok"
+    },
+    {
+      "check_id": "outside_edit_denied",
+      "status": "passed",
+      "message": "ok"
+    },
+    {
+      "check_id": "db_write_asks",
+      "status": "passed",
+      "message": "ok"
+    },
+    {
+      "check_id": "merge_asks",
+      "status": "passed",
+      "message": "ok"
+    },
+    {
+      "check_id": "feishu_submit_asks",
+      "status": "passed",
+      "message": "ok"
+    },
+    {
+      "check_id": "pro_agent_permissions",
+      "status": "passed",
+      "message": "long-lived Pro cannot execute, approve, or modify code"
+    },
+    {
+      "check_id": "task_templates_dir_exists",
+      "status": "passed",
+      "message": "projects\\jiyuju\\task_templates exists"
+    },
+    {
+      "check_id": "task_templates_present",
+      "status": "passed",
+      "message": "5 templates found"
+    },
+    {
+      "check_id": "shadow_onboarding_template_exists",
+      "status": "passed",
+      "message": "projects\\jiyuju\\task_templates\\shadow_onboarding.json exists"
+    },
+    {
+      "check_id": "shadow_onboarding_template_loads",
+      "status": "passed",
+      "message": "projects\\jiyuju\\task_templates\\shadow_onboarding.json loaded"
+    },
+    {
+      "check_id": "shadow_task_0_allowed_files",
+      "status": "passed",
+      "message": "only runs/<request_id> outputs"
+    },
+    {
+      "check_id": "registries_create",
+      "status": "passed",
+      "message": "default registries created"
+    }
+  ],
+  "risks": [],
+  "blocked_reasons": [],
+  "next_allowed_action": "generate_draft_task_plan_only"
+}

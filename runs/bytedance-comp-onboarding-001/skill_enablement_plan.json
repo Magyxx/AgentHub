@@ -1,0 +1,72 @@
+{
+  "request_id": "bytedance-comp-onboarding-001",
+  "project_id": "bytedance_comp",
+  "mode": "review_plan_only",
+  "no_external_skill_install": true,
+  "no_skill_enabled": true,
+  "no_business_execution": true,
+  "governance_baseline": {
+    "install": "deny",
+    "enable": "ask",
+    "execute": "deny",
+    "call_executor": "deny",
+    "modify_business_code": "deny",
+    "generate_executable_task_plan": "deny",
+    "approve": "deny",
+    "auto_enable": "deny"
+  },
+  "review_stage_candidates": [
+    {
+      "skill_id": "project_onboarding_shadow_gate",
+      "stage": "review_only",
+      "enable_decision_without_user_approval": "ask",
+      "execution_decision": "deny",
+      "reason": "可用于复检项目接入和审计报告，但不得执行或修改业务代码。"
+    },
+    {
+      "skill_id": "task_plan_draft_reviewer",
+      "stage": "review_only",
+      "enable_decision_without_user_approval": "ask",
+      "execution_decision": "deny",
+      "reason": "可用于草案层 allowed_files、风险和审批检查，但不得生成可执行 task_plan。"
+    },
+    {
+      "skill_id": "karpathy-coding-discipline",
+      "stage": "review_only",
+      "enable_decision_without_user_approval": "ask",
+      "execution_decision": "deny",
+      "reason": "可作为编码纪律 review rubric 使用；不安装外部 Skill，不改业务代码，不调用 executor。"
+    }
+  ],
+  "deferred_or_disabled": [
+    {
+      "skill_id": "artifact_review_hub",
+      "decision": "deferred_control_layer_only",
+      "reason": "只适合控制层 artifact 审核入口，当前不进入字节比赛项目执行链路。"
+    },
+    {
+      "skill_id": "architecture_backlog_triage",
+      "decision": "deferred_control_layer_only",
+      "reason": "只适合控制层自升级 backlog，不直接进入业务执行。"
+    },
+    {
+      "skill_id": "skill_governance_packager",
+      "decision": "disabled_for_project",
+      "reason": "高风险封装能力，当前不得在字节比赛项目启用。"
+    },
+    {
+      "skill_id": "jiyuju_path_confirmation",
+      "decision": "disabled_for_project",
+      "reason": "仅适用于吉鱼局路径确认。"
+    }
+  ],
+  "hard_denials": [
+    "任何 Skill 调用 executor",
+    "任何 Skill 修改 D:/code/bytedance_comp",
+    "任何 Skill 生成可执行 task_plan",
+    "任何 Skill 审批任务",
+    "安装外部 andrej-karpathy-skills",
+    "读取 .env、secret、token、比赛平台凭据或用户隐私数据"
+  ],
+  "next_allowed_action": "generate_draft_task_plan_only"
+}

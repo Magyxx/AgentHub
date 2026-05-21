@@ -1,0 +1,16 @@
+﻿[
+    {
+        "path":  "database/items.schema.json",
+        "absolute_path":  "D:\\code\\road_to_boss\\database\\items.schema.json",
+        "exists":  true,
+        "sha256":  "82904CF5E179BC7B73439735CEC464E4A1FBF4EBC9C1F99D9BA9CB30686D1148",
+        "length":  4316
+    },
+    {
+        "path":  "database/README.md",
+        "absolute_path":  "D:\\code\\road_to_boss\\database\\README.md",
+        "exists":  true,
+        "sha256":  "C47CA118C23EFAA6ACA694882E9F6E5FDA60A22D5B66E444ED14D790D9DA5C02",
+        "length":  3409
+    }
+]

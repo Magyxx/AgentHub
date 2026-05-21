@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tool Observability Event",
+  "type": "object",
+  "required": [
+    "tool_call_id",
+    "tool_name",
+    "agent_id",
+    "mode",
+    "started_at",
+    "ended_at",
+    "duration_ms",
+    "status",
+    "risk_level",
+    "permission_decision",
+    "cache_hit",
+    "result_count",
+    "estimated_cost"
+  ],
+  "properties": {
+    "tool_call_id": { "type": "string", "minLength": 1 },
+    "tool_name": { "type": "string", "minLength": 1 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["dry_run", "fixture", "real_tool", "manual"] },
+    "started_at": { "type": "string" },
+    "ended_at": { "type": "string" },
+    "duration_ms": { "type": "number", "minimum": 0 },
+    "status": { "type": "string", "enum": ["success", "failed", "blocked", "ask"] },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "permission_decision": { "type": "string", "enum": ["allow", "ask", "deny"] },
+    "cache_hit": { "type": "boolean" },
+    "result_count": { "type": "integer", "minimum": 0 },
+    "failure_reason": { "type": ["string", "null"] },
+    "estimated_cost": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+{
+  "request_id": "github-repo-read-request-001",
+  "source_id": "github_repo_read",
+  "mode": "real_tool_request",
+  "risk_level": "medium",
+  "requires_permission": true,
+  "purpose": "验证已授权仓库读取路径，不搜索公开 GitHub",
+  "target_repo": "NEEDS_USER_INPUT",
+  "target_paths": [
+    "README.md",
+    "docs/",
+    "architecture/"
+  ],
+  "forbidden_actions": [
+    "modify_code",
+    "clone_repo",
+    "install_dependencies",
+    "run_remote_code",
+    "generate_task_plan",
+    "call_executor",
+    "read_secret",
+    "write_business_repo"
+  ],
+  "approval_options": [
+    "approve_once",
+    "reject",
+    "defer"
+  ],
+  "created_at": "2026-05-20T23:45:00+08:00"
+}

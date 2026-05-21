@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source Evidence",
+  "type": "object",
+  "required": [
+    "source_ref",
+    "source_type",
+    "freshness",
+    "evidence_level",
+    "confidence",
+    "dedup_group_id",
+    "supports_claims",
+    "unsupported_claims",
+    "requires_human_review"
+  ],
+  "properties": {
+    "source_ref": { "type": "string", "minLength": 1 },
+    "source_type": {
+      "type": "string",
+      "enum": ["official_doc", "repo", "paper", "community", "blog", "unknown"]
+    },
+    "freshness": { "type": "string", "enum": ["fresh", "stale", "unknown"] },
+    "evidence_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "dedup_group_id": { "type": "string" },
+    "supports_claims": { "type": "array", "items": { "type": "string" } },
+    "unsupported_claims": { "type": "array", "items": { "type": "string" } },
+    "requires_human_review": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

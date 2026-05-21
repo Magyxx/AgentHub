@@ -1,0 +1,38 @@
+{
+  "project_id": "feishu-automation",
+  "project_name": "飞书自动化",
+  "project_type": "feishu_bitable_sync",
+  "repo_path": ".",
+  "base_branch": "main",
+  "default_executor": "codex_exec",
+  "high_executor": "codex_exec",
+  "approval_reviewer_executor": "codex_exec",
+  "patch_executor": "aider_patch",
+  "mid_executor": "deepseek_pro",
+  "mid_executor_1": "deepseek_pro_1",
+  "mid_executor_2": "deepseek_pro_2",
+  "mid_executor_3": "deepseek_pro_3",
+  "simple_executor": "deepseek_flash",
+  "script_executor": "script",
+  "low_cost_executor": "deepseek_flash",
+  "constraints_file": "projects/feishu-automation/constraints.md",
+  "forbidden_files": [
+    ".env",
+    ".env.*",
+    "prod_migrations/*"
+  ],
+  "mcp_servers": [
+    "project_env",
+    "db_read",
+    "feishu"
+  ],
+  "risk_rules": {
+    "requires_approval_keywords": [
+      "总表",
+      "写库",
+      "删除",
+      "生产环境"
+    ],
+    "forbidden_product_keywords": []
+  }
+}

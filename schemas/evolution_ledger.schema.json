@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Control Layer Evolution Ledger",
+  "type": "object",
+  "required": ["ledger_id", "version", "generated_at", "entries"],
+  "properties": {
+    "ledger_id": { "type": "string" },
+    "version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entry_id",
+          "date",
+          "source_type",
+          "source_ref",
+          "project_id",
+          "title",
+          "summary",
+          "parent_entry_ids",
+          "child_entry_ids",
+          "status",
+          "decision",
+          "evidence_level",
+          "risk_level",
+          "requires_user_approval",
+          "user_decision",
+          "changed_files",
+          "test_results"
+        ],
+        "properties": {
+          "entry_id": { "type": "string" },
+          "date": { "type": "string" },
+          "source_type": {
+            "enum": [
+              "daily_research",
+              "manual_review",
+              "tool_result",
+              "backlog",
+              "proposal",
+              "task_plan",
+              "implementation",
+              "release_snapshot"
+            ]
+          },
+          "source_ref": { "type": "string" },
+          "project_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "parent_entry_ids": { "type": "array", "items": { "type": "string" } },
+          "child_entry_ids": { "type": "array", "items": { "type": "string" } },
+          "status": {
+            "enum": [
+              "observed",
+              "candidate",
+              "pending_evaluation",
+              "accepted_to_backlog",
+              "pending_more_evidence",
+              "rejected",
+              "deferred",
+              "proposal_created",
+              "approved",
+              "implemented",
+              "tested",
+              "released",
+              "archived",
+              "superseded"
+            ]
+          },
+          "decision": {
+            "enum": ["accept", "partially_accept", "reject", "defer", "learning_only", "pending"]
+          },
+          "evidence_level": { "enum": ["low", "medium", "high"] },
+          "risk_level": { "enum": ["low", "medium", "high"] },
+          "requires_user_approval": { "type": "boolean" },
+          "user_decision": {
+            "enum": [
+              "pending",
+              "approved",
+              "approved_for_backlog",
+              "rejected",
+              "deferred",
+              "needs_more_evidence",
+              "not_required"
+            ]
+          },
+          "used_in": { "type": "array", "items": { "type": "string" } },
+          "changed_files": { "type": "array", "items": { "type": "string" } },
+          "test_results": { "type": "array", "items": { "type": "string" } },
+          "release_snapshot_id": { "type": ["string", "null"] },
+          "notes": { "type": "string" },
+          "orphan": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

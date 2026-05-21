@@ -1,0 +1,394 @@
+{
+  "request_id": "jiyuju-mvp-001",
+  "draft_request_id": "jiyuju-mvp-draft-001",
+  "project_id": "jiyuju",
+  "project_type": "wechat_miniprogram_cloudbase",
+  "user_requirement": "基于已通过的吉鱼局 Shadow Onboarding Gate，生成吉鱼局 MVP 第一份可执行 task_plan 草案。当前仅允许 generate_draft_task_plan_only，不执行任务，不修改业务代码。",
+  "repo_path": "D:/code/road_to_boss",
+  "base_branch": "main",
+  "max_workers": 2,
+  "mode": "draft_only",
+  "execution_locked": true,
+  "requires_user_approval_before_execution": true,
+  "source_shadow_onboarding": {
+    "request_id": "jiyuju-onboarding-001",
+    "status": "passed",
+    "next_allowed_action": "generate_draft_task_plan_only",
+    "warning": "D:/code/road_to_boss/docs missing"
+  },
+  "pro_agent_boundary": {
+    "long_lived_pro_can_generate_artifact": true,
+    "long_lived_pro_can_generate_proposal": true,
+    "long_lived_pro_can_generate_executable_task_plan": false,
+    "long_lived_pro_can_modify_code": false,
+    "long_lived_pro_can_call_executor": false,
+    "long_lived_pro_can_approve": false
+  },
+  "forbidden_product_scope": [
+    "支付",
+    "平台担保",
+    "平台代收款",
+    "租赁履约",
+    "押金",
+    "平台回收",
+    "平台定价",
+    "报价",
+    "验货",
+    "入库",
+    "退款",
+    "仲裁",
+    "配送",
+    "站内聊天",
+    "信用分",
+    "自动风控裁决"
+  ],
+  "tasks": [
+    {
+      "task_id": "docs-mvp-constraints-001",
+      "stage": "阶段 1：项目约束落地",
+      "title": "创建业务项目 docs 目录和 MVP 约束文档",
+      "role": "pm_architect",
+      "executor": "aider_patch",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [],
+      "allowed_files": [
+        "docs/MVP_CONSTRAINTS.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "mode": "controlled_execution_after_user_approval",
+        "shadow_warning": "D:/code/road_to_boss/docs missing",
+        "notes": [
+          "后续受控执行时允许创建 docs 目录和 docs/MVP_CONSTRAINTS.md。",
+          "本轮只生成草案，不执行该任务。"
+        ]
+      },
+      "success_criteria": [
+        "明确吉鱼局第一版只做吉林大学前卫南区闲置信息撮合。",
+        "明确不做支付、担保、租赁、平台回收、退款、仲裁、配送、站内聊天。",
+        "明确长期 DeepSeek Pro 不是吉鱼局业务产品角色。",
+        "明确 allowed_files 外编辑禁止。",
+        "明确 .env、secret、token、openid 禁止读取或暴露。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "cloud-items-function-001",
+      "stage": "阶段 2：闲置信息云函数能力",
+      "title": "设计 items 云函数主入口",
+      "role": "backend",
+      "executor": "codex_exec",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "docs-mvp-constraints-001"
+      ],
+      "allowed_files": [
+        "cloudfunctions/items/index.js",
+        "cloudfunctions/items/package.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "required_actions": [
+          "createItem",
+          "listItems",
+          "getItemDetail",
+          "removeItem"
+        ],
+        "campus_default": "前卫南区",
+        "status_default": "published",
+        "path_confirmation_required": true,
+        "path_confirmation_reason": "需要确认 road_to_boss 当前云函数组织方式是否确实使用 cloudfunctions/items/。如果不一致，必须先回到草案修订，不得自动扩大 allowed_files。"
+      },
+      "success_criteria": [
+        "支持 createItem、listItems、getItemDetail、removeItem 四个 action。",
+        "createItem 从云函数上下文获取 openid，不允许前端传 seller_openid 覆盖。",
+        "createItem 校验 title、price、contact_method。",
+        "campus 默认前卫南区。",
+        "status 默认 published。",
+        "listItems 只返回 status=published 且 campus=前卫南区 的商品。",
+        "getItemDetail 不返回 seller_openid。",
+        "removeItem 只能下架当前 openid 自己发布的商品。",
+        "不包含支付、担保、租赁、平台回收、报价、验货、入库逻辑。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "database-items-schema-doc-001",
+      "stage": "阶段 2：闲置信息云函数能力",
+      "title": "补充 items 集合说明",
+      "role": "backend",
+      "executor": "aider_patch",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "docs-mvp-constraints-001"
+      ],
+      "allowed_files": [
+        "database/items.schema.json",
+        "database/README.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "doc_only": true,
+        "no_real_database_migration": true,
+        "approval_required_if_real_db_write_is_added": true
+      },
+      "success_criteria": [
+        "说明 items 集合字段。",
+        "字段至少包含 title、description、price、category、campus、images、contact_method、trade_location、seller_openid、status、created_at、updated_at。",
+        "说明 seller_openid 不应暴露到前端。",
+        "说明 status 第一版默认 published。",
+        "不引入支付、担保、租赁、平台回收字段。",
+        "只写 schema / README 文档，不做真实数据库迁移。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "miniprogram-publish-page-001",
+      "stage": "阶段 3：小程序页面",
+      "title": "实现闲置信息发布页",
+      "role": "frontend",
+      "executor": "aider_patch",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "cloud-items-function-001"
+      ],
+      "allowed_files": [
+        "miniprogram/pages/publish/index.wxml",
+        "miniprogram/pages/publish/index.wxss",
+        "miniprogram/pages/publish/index.js",
+        "miniprogram/pages/publish/index.json",
+        "miniprogram/app.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "campus_default": "前卫南区",
+        "cloud_function": "items",
+        "action": "createItem",
+        "path_confirmation_required": true,
+        "path_confirmation_reason": "需要确认当前小程序页面目录和 app.json 路由结构。若已有发布页路径不同，必须修订草案，不得扩大为 miniprogram/**。"
+      },
+      "success_criteria": [
+        "发布页包含标题、描述、价格、分类、校区、图片、联系方式、建议交易地点。",
+        "校区默认前卫南区。",
+        "提交前校验标题、价格、联系方式。",
+        "调用 items 云函数 createItem action。",
+        "发布成功后跳转首页或商品详情页。",
+        "页面不出现支付、担保、租赁、平台回收、平台买断、退款、仲裁相关文案。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "miniprogram-list-page-001",
+      "stage": "阶段 3：小程序页面",
+      "title": "实现首页闲置信息列表",
+      "role": "frontend",
+      "executor": "aider_patch",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "cloud-items-function-001"
+      ],
+      "allowed_files": [
+        "miniprogram/pages/index/index.wxml",
+        "miniprogram/pages/index/index.wxss",
+        "miniprogram/pages/index/index.js",
+        "miniprogram/pages/index/index.json",
+        "miniprogram/app.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "campus_filter": "前卫南区",
+        "cloud_function": "items",
+        "action": "listItems",
+        "path_confirmation_required": true,
+        "path_confirmation_reason": "需要确认首页目录是否为 miniprogram/pages/index/。若现有首页路径不同，必须修订草案。"
+      },
+      "success_criteria": [
+        "首页展示前卫南区闲置信息列表。",
+        "卡片展示标题、价格、分类、校区、图片。",
+        "点击卡片进入详情页。",
+        "空列表有友好提示。",
+        "提供进入发布页入口。",
+        "页面不出现支付、担保、租赁、平台回收、退款、仲裁相关文案。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "miniprogram-detail-page-001",
+      "stage": "阶段 3：小程序页面",
+      "title": "实现闲置信息详情页和复制联系方式",
+      "role": "frontend",
+      "executor": "aider_patch",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "cloud-items-function-001"
+      ],
+      "allowed_files": [
+        "miniprogram/pages/item-detail/index.wxml",
+        "miniprogram/pages/item-detail/index.wxss",
+        "miniprogram/pages/item-detail/index.js",
+        "miniprogram/pages/item-detail/index.json",
+        "miniprogram/app.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "cloud_function": "items",
+        "detail_action": "getItemDetail",
+        "remove_action": "removeItem",
+        "path_confirmation_required": true,
+        "path_confirmation_reason": "需要确认详情页目录命名是否符合现有小程序结构。若不一致，必须修订草案。"
+      },
+      "success_criteria": [
+        "详情页展示标题、描述、价格、分类、校区、图片、建议交易地点。",
+        "支持复制联系方式。",
+        "明确提示用户自行沟通交易，平台不担保交易。",
+        "如果是本人发布的信息，展示下架按钮。",
+        "下架调用 items 云函数 removeItem action。",
+        "页面不出现在线支付、平台担保、租赁、平台回收、退款、仲裁相关文案。",
+        "不展示 seller_openid。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "qa-mvp-boundary-review-001",
+      "stage": "阶段 4：安全与边界审查",
+      "title": "MVP 边界审查",
+      "role": "qa_reviewer",
+      "executor": "script",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "miniprogram-publish-page-001",
+        "miniprogram-list-page-001",
+        "miniprogram-detail-page-001",
+        "cloud-items-function-001",
+        "database-items-schema-doc-001"
+      ],
+      "allowed_files": [
+        "runs/jiyuju-mvp-001/review_report.json"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "review_only": true,
+        "forbidden_keywords": [
+          "在线支付",
+          "担保交易",
+          "平台代收款",
+          "租赁",
+          "押金",
+          "退款",
+          "仲裁",
+          "平台买断",
+          "回收估价",
+          "验货",
+          "入库"
+        ]
+      },
+      "success_criteria": [
+        "检查前端和云函数中是否出现禁止功能文案。",
+        "禁止关键词至少包括：在线支付、担保交易、平台代收款、租赁、押金、退款、仲裁、平台买断、回收估价、验货、入库。",
+        "检查列表和详情返回不暴露 seller_openid。",
+        "检查 removeItem 是否校验当前用户 openid。",
+        "生成 review_report.json。",
+        "发现问题时任务失败。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    },
+    {
+      "task_id": "manual-acceptance-checklist-001",
+      "stage": "阶段 5：人工验收",
+      "title": "生成微信开发者工具人工验收清单",
+      "role": "qa",
+      "executor": "aider_patch",
+      "worktree": "D:/code/road_to_boss",
+      "dependencies": [
+        "qa-mvp-boundary-review-001"
+      ],
+      "allowed_files": [
+        "runs/jiyuju-mvp-001/manual_acceptance_checklist.md"
+      ],
+      "forbidden_files": [
+        ".env",
+        ".env.*",
+        "*secret*",
+        "*token*",
+        "prod_migrations/*",
+        "project.private.config.json"
+      ],
+      "inputs": {
+        "manual_tool": "微信开发者工具",
+        "review_focus": [
+          "首页",
+          "发布页",
+          "详情页",
+          "复制联系方式",
+          "本人下架",
+          "禁止事项",
+          "隐私检查"
+        ]
+      },
+      "success_criteria": [
+        "列出微信开发者工具中需要人工验证的步骤。",
+        "包括首页、发布页、详情页、复制联系方式、本人下架。",
+        "包括禁止事项检查：不能出现支付、担保、租赁、回收、退款、仲裁。",
+        "包括隐私检查：不能展示 seller_openid。"
+      ],
+      "needs_approval": false,
+      "max_retries": 1
+    }
+  ]
+}
